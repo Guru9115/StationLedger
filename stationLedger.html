@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Station Ledger — Professional Airline Sales & Accounts System</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:   #0a1628;
+  --navy2:  #0f1e3d;
+  --royal:  #1e40af;
+  --blue:   #2563eb;
+  --blue-lt:#3b82f6;
+  --gold:   #c9913a;
+  --gold-lt:#e8c97a;
+  --brown:  #7a5c3a;
+  --tan:    #c9a87c;
+  --linen:  #faf0e6;
+  --paper:  #fdfaf5;
+  --ink:    #1a1209;
+  --red:    #dc2626;
+  --green:  #16a34a;
+  --white:  #ffffff;
+  --rule:   rgba(201,168,124,0.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(–navy)}
+::-webkit-scrollbar-thumb{background:var(–royal);border-radius:3px}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 40px;display:flex;justify-content:space-between;align-items:center;background:rgba(10,22,40,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(–rule);transition:all 0.3s}
+.nav-brand{font-family:‘Cormorant Garant’,serif;font-size:1.3rem;font-weight:700;color:var(–white);letter-spacing:0.04em}
+.nav-brand span{color:var(–gold)}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{font-family:‘DM Mono’,monospace;font-size:0.68rem;text-transform:uppercase;letter-spacing:0.12em;color:rgba(255,255,255,0.65);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(–gold-lt)}
+.nav-cta{background:var(–royal);color:var(–white)!important;padding:8px 18px;border-radius:2px;font-weight:500!important}
+.nav-cta:hover{background:var(–blue)!important;color:#fff!important}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:100px 24px 60px;position:relative;overflow:hidden}
+.hero::before{content:’’;position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 30%, rgba(30,64,175,0.18) 0%, transparent 70%),radial-gradient(ellipse 50% 40% at 80% 70%, rgba(201,145,58,0.08) 0%, transparent 60%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at center,black 30%,transparent 80%)}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(30,64,175,0.2);border:1px solid rgba(59,130,246,0.4);padding:6px 16px;border-radius:40px;font-family:‘DM Mono’,monospace;font-size:0.62rem;text-transform:uppercase;letter-spacing:0.14em;color:var(–blue-lt);margin-bottom:28px;animation:fadeUp 0.8s ease both}
+.hero-badge::before{content:’’;width:6px;height:6px;background:var(–blue-lt);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+h1.hero-title{font-family:‘Cormorant Garant’,serif;font-size:clamp(2.8rem,7vw,5.5rem);font-weight:700;line-height:1.05;letter-spacing:-0.01em;margin-bottom:10px;animation:fadeUp 0.9s 0.1s ease both}
+h1.hero-title .accent{color:var(–gold);font-style:italic}
+.hero-sub{font-family:‘Cormorant Garant’,serif;font-size:clamp(1rem,2.5vw,1.5rem);font-weight:400;font-style:italic;color:rgba(255,255,255,0.55);margin-bottom:36px;animation:fadeUp 0.9s 0.2s ease both}
+.hero-desc{max-width:560px;font-size:0.95rem;line-height:1.75;color:rgba(255,255,255,0.7);margin-bottom:44px;animation:fadeUp 0.9s 0.3s ease both}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.9s 0.4s ease both}
+.btn-hero{padding:14px 32px;font-family:‘DM Mono’,monospace;font-size:0.78rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;text-decoration:none;transition:all 0.2s;display:inline-block}
+.btn-hero-primary{background:var(–royal);color:#fff;border:2px solid var(–royal)}
+.btn-hero-primary:hover{background:var(–blue);border-color:var(–blue);transform:translateY(-2px);box-shadow:0 8px 32px rgba(37,99,235,0.35)}
+.btn-hero-secondary{background:transparent;color:var(–gold-lt);border:2px solid rgba(201,168,124,0.5)}
+.btn-hero-secondary:hover{border-color:var(–gold-lt);transform:translateY(-2px)}
+
+/* ── LIVE PREVIEW STRIP ── */
+.preview-strip{background:rgba(15,30,61,0.8);border-top:1px solid var(–rule);border-bottom:1px solid var(–rule);padding:36px 40px;position:relative;animation:fadeUp 0.9s 0.5s ease both}
+.preview-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.preview-label{font-family:‘DM Mono’,monospace;font-size:0.6rem;text-transform:uppercase;letter-spacing:0.14em;color:var(–tan);margin-bottom:10px}
+.preview-input-wrap{position:relative}
+.preview-input{width:100%;background:rgba(255,255,255,0.08);border:1.5px solid rgba(201,168,124,0.4);color:#fff;padding:14px 18px;font-family:‘DM Sans’,sans-serif;font-size:1.1rem;border-radius:2px;outline:none;transition:border-color 0.2s}
+.preview-input:focus{border-color:var(–gold);box-shadow:0 0 0 3px rgba(201,145,58,0.12)}
+.preview-input::placeholder{color:rgba(255,255,255,0.3)}
+.preview-hint{font-size:0.72rem;color:rgba(255,255,255,0.35);margin-top:7px;font-family:‘DM Mono’,monospace}
+/* Fake app header preview */
+.app-preview{background:var(–navy2);border:1.5px solid rgba(201,168,124,0.2);border-radius:4px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.5)}
+.app-preview-topbar{background:#0a1220;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(–blue)}
+.app-preview-logo{font-family:‘Cormorant Garant’,serif;font-size:1rem;color:var(–gold-lt);font-weight:700}
+.app-preview-co{font-family:‘DM Mono’,monospace;font-size:0.55rem;color:rgba(147,197,253,0.7);letter-spacing:0.1em;text-transform:uppercase;margin-top:1px}
+.app-preview-nav{background:var(–white);border-bottom:2px solid rgba(201,168,124,0.2);padding:0 16px;display:flex;gap:2px}
+.app-preview-nav-btn{padding:8px 12px;font-family:‘DM Mono’,monospace;font-size:0.55rem;text-transform:uppercase;color:#7a5c3a;letter-spacing:0.08em}
+.app-preview-nav-btn.act{color:var(–blue);border-bottom:2px solid var(–blue);margin-bottom:-2px}
+.app-preview-body{padding:12px 16px;background:#fdfaf5}
+.app-preview-row{display:flex;gap:8px;margin-bottom:8px}
+.app-preview-card{background:#fff;border:1px solid #e8d0a8;border-radius:2px;padding:8px 10px;flex:1}
+.apc-lbl{font-family:‘DM Mono’,monospace;font-size:0.45rem;text-transform:uppercase;letter-spacing:0.1em;color:#7a5c3a;margin-bottom:2px}
+.apc-val{font-family:‘DM Mono’,monospace;font-size:0.7rem;font-weight:500}
+.apc-val.dr{color:#dc2626}.apc-val.cr{color:#16a34a}.apc-val.bl{color:#1e40af}
+
+/* ── SECTION COMMONS ── */
+section{padding:80px 40px}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-tag{font-family:‘DM Mono’,monospace;font-size:0.6rem;text-transform:uppercase;letter-spacing:0.18em;color:var(–tan);margin-bottom:14px;display:block}
+.section-title{font-family:‘Cormorant Garant’,serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;line-height:1.15;margin-bottom:16px;color:#0f1e3d}
+.section-title em{color:var(–gold);font-style:italic}
+.section-body{font-size:0.95rem;line-height:1.8;color:#334155;max-width:560px}
+
+/* ── FEATURES ── */
+#features{background:#fdfaf5}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(–rule);border:1px solid var(–rule);border-radius:3px;overflow:hidden;margin-top:50px}
+.feature-card{background:#ffffff;padding:28px 26px;transition:background 0.2s;position:relative;overflow:hidden}
+.feature-card::after{content:’’;position:absolute;bottom:0;left:0;right:0;height:2px;background:var(–royal);transform:scaleX(0);transition:transform 0.3s;transform-origin:left}
+.feature-card:hover{background:#eef2ff}
+.feature-card:hover::after{transform:scaleX(1)}
+.feature-icon{font-size:1.6rem;margin-bottom:14px;display:block}
+.feature-title{font-family:‘Cormorant Garant’,serif;font-size:1.15rem;font-weight:600;color:#0f1e3d;margin-bottom:8px}
+.feature-desc{font-size:0.82rem;line-height:1.7;color:#334155}
+.feature-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}
+.ftag{font-family:‘DM Mono’,monospace;font-size:0.52rem;padding:2px 7px;background:rgba(30,64,175,0.2);color:var(–blue-lt);border:1px solid rgba(59,130,246,0.2);border-radius:2px;text-transform:uppercase;letter-spacing:0.08em}
+
+/* ── HOW IT WORKS ── */
+#howitworks{background:#ffffff}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:50px;position:relative}
+.steps::before{content:’’;position:absolute;top:32px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(–royal),var(–gold),var(–royal),transparent)}
+.step{text-align:center;padding:20px 16px}
+.step-num{width:64px;height:64px;border-radius:50%;background:var(–navy);border:2px solid var(–royal);display:flex;align-items:center;justify-content:center;font-family:‘Cormorant Garant’,serif;font-size:1.5rem;font-weight:700;color:var(–gold-lt);margin:0 auto 16px;position:relative;z-index:1}
+.step-title{font-family:‘Cormorant Garant’,serif;font-size:1.05rem;font-weight:600;margin-bottom:8px;color:#0f1e3d}
+.step-desc{font-size:0.78rem;color:#334155;line-height:1.65}
+
+/* ── CUSTOMISE PREVIEW ── */
+#customise{background:var(–navy2);position:relative;overflow:hidden}
+#customise::before{content:‘YOURS’;position:absolute;right:-2%;top:50%;transform:translateY(-50%);font-family:‘Cormorant Garant’,serif;font-size:18vw;font-weight:700;color:rgba(255,255,255,0.02);pointer-events:none;white-space:nowrap}
+.customise-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:50px}
+.customise-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+.customise-list li{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;background:#ffffff;border:1.5px solid #c9a87c;border-left:4px solid var(–royal);border-radius:3px;transition:all 0.2s}
+.customise-list li:hover{border-left-color:var(–gold);box-shadow:0 4px 16px rgba(30,64,175,0.12);transform:translateX(3px)}
+.ci-icon{font-size:1.2rem;flex-shrink:0;margin-top:2px}
+.ci-title{font-family:‘Cormorant Garant’,serif;font-size:1.05rem;font-weight:700;margin-bottom:4px;color:#0f1e3d}
+.ci-desc{font-size:0.8rem;color:#334155;line-height:1.6}
+/* Big mockup display */
+.big-mockup{background:var(–navy2);border:1px solid rgba(201,168,124,0.25);border-radius:6px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,0.6),0 0 0 1px rgba(255,255,255,0.04);transform:perspective(1200px) rotateY(-4deg) rotateX(1deg);transition:transform 0.4s}
+.big-mockup:hover{transform:perspective(1200px) rotateY(0deg) rotateX(0deg)}
+.bm-bar{background:#060e1c;padding:10px 14px;display:flex;align-items:center;gap:8px;border-bottom:3px solid var(–blue)}
+.bm-dots{display:flex;gap:5px}
+.bm-dot{width:10px;height:10px;border-radius:50%}
+.bm-title{font-family:‘Cormorant Garant’,serif;font-size:0.95rem;color:var(–gold-lt);margin-left:10px;font-weight:700;flex:1}
+.bm-sub{font-family:‘DM Mono’,monospace;font-size:0.5rem;color:rgba(147,197,253,0.6);letter-spacing:0.1em;text-transform:uppercase}
+.bm-nav{background:#fff;padding:0 14px;display:flex;border-bottom:1px solid #e8d0a8}
+.bm-nav-i{padding:9px 12px;font-family:‘DM Mono’,monospace;font-size:0.5rem;text-transform:uppercase;color:#7a5c3a;letter-spacing:0.08em;border-bottom:2px solid transparent;margin-bottom:-1px}
+.bm-nav-i.a{color:var(–blue);border-color:var(–blue)}
+.bm-content{background:#fdfaf5;padding:14px}
+.bm-strips{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.bm-strip{background:#fff;border:1px solid #e8d0a8;border-radius:2px;padding:8px 10px}
+.bm-sl{font-family:‘DM Mono’,monospace;font-size:0.42rem;text-transform:uppercase;letter-spacing:0.1em;color:#7a5c3a;margin-bottom:2px}
+.bm-sv{font-family:‘DM Mono’,monospace;font-size:0.7rem;font-weight:600}
+.bm-sv.dr{color:#dc2626}.bm-sv.cr{color:#16a34a}.bm-sv.bl{color:#1e40af}
+.bm-table-head{display:grid;grid-template-columns:1fr 2fr 0.7fr 0.8fr 0.8fr;gap:4px;padding:6px 8px;background:#f1e8d8;border-radius:2px 2px 0 0;border:1px solid #e8d0a8;border-bottom:none}
+.bm-table-row{display:grid;grid-template-columns:1fr 2fr 0.7fr 0.8fr 0.8fr;gap:4px;padding:5px 8px;background:#fff;border:1px solid #f0e4cc;border-top:none}
+.bm-table-row:nth-child(even){background:#fdfaf5}
+.bm-th{font-family:‘DM Mono’,monospace;font-size:0.4rem;text-transform:uppercase;letter-spacing:0.1em;color:#7a5c3a}
+.bm-td{font-family:‘DM Mono’,monospace;font-size:0.48rem;color:#4a3020}
+.bm-td.dr{color:#dc2626}.bm-td.cr{color:#16a34a}
+.bm-badge{display:inline-block;padding:1px 4px;border-radius:1px;font-size:0.38rem;font-family:‘DM Mono’,monospace;text-transform:uppercase}
+.bg-s{background:#dcfce7;color:#166534;border:1px solid #86efac}
+.bg-r{background:#dbeafe;color:#1e40af;border:1px solid #93c5fd}
+
+/* ── PRICING ── */
+#pricing{background:#f5f0e6}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
+.price-card{background:#ffffff;border:1.5px solid #c9a87c;border-radius:4px;padding:32px 28px;position:relative;transition:all 0.25s}
+.price-card:hover{border-color:var(–tan);transform:translateY(-4px)}
+.price-card.featured{border-color:var(–royal);background:#eef2ff}
+.price-card.featured::before{content:‘MOST POPULAR’;position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(–royal);color:#fff;font-family:‘DM Mono’,monospace;font-size:0.5rem;letter-spacing:0.16em;text-transform:uppercase;padding:4px 14px;border-radius:0 0 4px 4px}
+.price-tier{font-family:‘DM Mono’,monospace;font-size:0.6rem;text-transform:uppercase;letter-spacing:0.16em;color:var(–tan);margin-bottom:12px}
+.price-name{font-family:‘Cormorant Garant’,serif;font-size:1.5rem;font-weight:700;margin-bottom:4px;color:#0f1e3d}
+.price-amount{font-family:‘Cormorant Garant’,serif;font-size:2.8rem;font-weight:700;color:var(–gold-lt);line-height:1}
+.price-amount sup{font-size:1.2rem;vertical-align:top;margin-top:6px;color:var(–tan)}
+.price-note{font-size:0.72rem;color:#64748b;margin-top:4px;font-family:‘DM Mono’,monospace}
+.price-divider{border:none;border-top:1px solid #c9a87c;margin:20px 0}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.price-features li{font-size:0.8rem;color:#334155;display:flex;align-items:flex-start;gap:9px;line-height:1.5}
+.price-features li::before{content:‘✦’;color:var(–gold);font-size:0.6rem;flex-shrink:0;margin-top:2px}
+.price-features li.off{color:#94a3b8}
+.price-features li.off::before{content:’—’;color:#94a3b8}
+.btn-price{width:100%;padding:12px;font-family:‘DM Mono’,monospace;font-size:0.72rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all 0.2s;text-align:center;text-decoration:none;display:block}
+.btn-price-primary{background:var(–royal);color:#fff;border:2px solid var(–royal)}
+.btn-price-primary:hover{background:var(–blue);border-color:var(–blue)}
+.btn-price-outline{background:transparent;color:var(–gold-lt);border:2px solid rgba(201,168,124,0.4)}
+.btn-price-outline:hover{border-color:var(–gold-lt)}
+
+/* ── ORDER FORM ── */
+#order{background:rgba(255,255,255,0.015);position:relative;overflow:hidden}
+#order::before{display:none}
+.order-grid{display:grid;grid-template-columns:5fr 7fr;gap:60px;align-items:start;margin-top:50px;position:relative}
+.order-info p{font-size:0.9rem;line-height:1.8;color:#334155;margin-bottom:20px}
+.order-info-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+.order-info-list li{display:flex;align-items:center;gap:10px;font-size:0.82rem;color:#334155}
+.order-info-list li::before{content:’’;width:20px;height:1px;background:var(–royal);flex-shrink:0}
+.order-form{background:#ffffff;border:1.5px solid #c9a87c;border-radius:4px;padding:36px 32px;backdrop-filter:blur(10px)}
+.order-form h3{font-family:‘Cormorant Garant’,serif;font-size:1.4rem;font-weight:700;margin-bottom:6px;color:#0f1e3d}
+.order-form p{font-family:‘DM Mono’,monospace;font-size:0.62rem;color:#64748b;letter-spacing:0.08em;margin-bottom:24px}
+.fgroup{margin-bottom:18px}
+.fgroup label{display:block;font-family:‘DM Mono’,monospace;font-size:0.58rem;text-transform:uppercase;letter-spacing:0.14em;color:var(–tan);margin-bottom:7px}
+.fgroup input,.fgroup select,.fgroup textarea{width:100%;background:#f8f6f0;border:1.5px solid #c9a87c;color:#0f1e3d;padding:11px 14px;font-family:‘DM Sans’,sans-serif;font-size:0.88rem;border-radius:2px;outline:none;transition:border-color 0.2s;appearance:none}
+.fgroup select option{background:#fff;color:#0f1e3d}
+.fgroup input:focus,.fgroup select:focus,.fgroup textarea:focus{border-color:var(–gold);box-shadow:0 0 0 3px rgba(201,145,58,0.12)}
+.fgroup input,.fgroup textarea::placeholder{color:#94a3b8}
+.fgroup textarea{resize:vertical;min-height:80px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-preview-box{background:rgba(10,22,40,0.8);border:1px solid rgba(201,168,124,0.2);border-radius:2px;padding:12px 14px;margin-bottom:18px;display:none}
+.form-preview-box.show{display:block}
+.fpb-label{font-family:‘DM Mono’,monospace;font-size:0.52rem;text-transform:uppercase;letter-spacing:0.14em;color:var(–tan);margin-bottom:8px}
+.fpb-header{background:#0a1220;border-bottom:2px solid var(–blue);padding:8px 12px;border-radius:2px 2px 0 0;display:flex;align-items:center;justify-content:space-between}
+.fpb-title{font-family:‘Cormorant Garant’,serif;font-size:0.9rem;color:var(–gold-lt);font-weight:700}
+.fpb-co{font-family:‘DM Mono’,monospace;font-size:0.45rem;color:rgba(147,197,253,0.7);letter-spacing:0.1em;text-transform:uppercase}
+.submit-btn{width:100%;padding:14px;background:var(–royal);color:#fff;border:none;font-family:‘DM Mono’,monospace;font-size:0.78rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all 0.2s;margin-top:4px}
+.submit-btn:hover{background:var(–blue);transform:translateY(-1px);box-shadow:0 8px 24px rgba(37,99,235,0.3)}
+.submit-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+.form-success{display:none;text-align:center;padding:30px 20px}
+.form-success.show{display:block}
+.form-success .check{font-size:3rem;margin-bottom:14px}
+.form-success h4{font-family:‘Cormorant Garant’,serif;font-size:1.4rem;font-weight:700;margin-bottom:8px}
+.form-success p{font-size:0.83rem;color:#334155;line-height:1.7}
+
+/* ── TESTIMONIAL / TRUST ── */
+#trust{background:#fdfaf5}
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.trust-card{background:#ffffff;border:1.5px solid #c9a87c;border-radius:3px;padding:26px 22px}
+.trust-quote{font-family:‘Cormorant Garant’,serif;font-size:1.05rem;font-style:italic;color:#1e293b;line-height:1.65;margin-bottom:18px}
+.trust-quote::before{content:’\201C’;font-size:2rem;color:var(–gold);line-height:0;vertical-align:-0.5rem;margin-right:4px}
+.trust-author{display:flex;align-items:center;gap:12px}
+.ta-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(–royal),var(–blue-lt));display:flex;align-items:center;justify-content:center;font-family:‘Cormorant Garant’,serif;font-size:1rem;font-weight:700;flex-shrink:0}
+.ta-name{font-size:0.8rem;font-weight:600;color:#0f1e3d}
+.ta-role{font-family:‘DM Mono’,monospace;font-size:0.56rem;color:var(–tan);letter-spacing:0.06em}
+
+/* ── FAQ ── */
+#faq{background:#ffffff}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+.faq-item{border:1px solid #c9a87c;border-radius:3px;overflow:hidden;transition:border-color 0.2s;background:#fff}
+.faq-item:hover{border-color:var(–royal)}
+.faq-q{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;background:#fff}
+.faq-q-text{font-size:0.88rem;font-weight:600;line-height:1.4;color:#0f1e3d}
+.faq-toggle{font-size:1.2rem;color:var(–royal);flex-shrink:0;transition:transform 0.25s;font-family:‘DM Mono’,monospace;font-weight:700}
+.faq-a{padding:0 20px;max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.25s;background:#f5f0e8}
+.faq-a p{font-size:0.82rem;line-height:1.75;color:#334155}
+.faq-item.open .faq-a{padding:14px 20px 18px;max-height:200px}
+.faq-item.open .faq-toggle{transform:rotate(45deg)}
+.faq-item.open .faq-q{background:#eef2ff;border-bottom:1px solid #c7d2fe}
+.faq-item.open .faq-q-text{color:var(–royal)}
+
+/* ── FOOTER ── */
+footer{background:var(–navy);border-top:1px solid var(–rule);padding:40px 40px 30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.footer-brand{font-family:‘Cormorant Garant’,serif;font-size:1.1rem;font-weight:700}
+.footer-brand span{color:var(–gold)}
+.footer-text{font-family:‘DM Mono’,monospace;font-size:0.6rem;color:rgba(255,255,255,0.3);letter-spacing:0.08em;margin-top:4px}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-family:‘DM Mono’,monospace;font-size:0.62rem;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.35);text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:var(–tan)}
+.footer-right{font-size:0.75rem;color:rgba(255,255,255,0.3);font-family:‘DM Mono’,monospace}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+nav{padding:14px 20px}
+.nav-links{display:none}
+section{padding:60px 20px}
+.preview-inner,.customise-grid,.order-grid{grid-template-columns:1fr}
+.features-grid{grid-template-columns:1fr 1fr}
+.steps{grid-template-columns:1fr 1fr}
+.steps::before{display:none}
+.pricing-grid{grid-template-columns:1fr}
+.trust-grid,.faq-grid{grid-template-columns:1fr}
+.frow{grid-template-columns:1fr}
+footer{flex-direction:column;text-align:center}
+.big-mockup{transform:none}
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAV -->
+
+<nav>
+  <div class="nav-brand">Station<span>Ledger</span></div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#howitworks">How It Works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="#order" class="nav-cta">Order Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-badge">&#9670; Professional Airline Station Software</div>
+  <h1 class="hero-title">Your Brand.<br><span class="accent">Your Ledger.</span></h1>
+  <p class="hero-sub">Complete sales &amp; accounts management — branded to your company</p>
+  <p class="hero-desc">A fully-featured, multi-user airline ticketing ledger system. Customised with your airline name, station code, and branding. Ready to deploy in minutes — no server required.</p>
+  <div class="hero-actions">
+    <a href="#order" class="btn-hero btn-hero-primary">&#9670; Order Your Copy</a>
+    <a href="#features" class="btn-hero btn-hero-secondary">See Features &darr;</a>
+  </div>
+</section>
+
+<!-- LIVE PREVIEW STRIP -->
+
+<div class="preview-strip">
+  <div class="preview-inner">
+    <div>
+      <div class="preview-label">&#9656; Try it — type your company name</div>
+      <div class="preview-input-wrap">
+        <input class="preview-input" id="companyInput" type="text" placeholder="e.g. Himalaya Airlines HKG Station" maxlength="60" oninput="livePreview(this.value)">
+      </div>
+      <div class="preview-hint">Your name appears instantly inside the app &#8594;</div>
+    </div>
+    <div>
+      <div class="preview-label">&#9656; Live preview — how it looks in your app</div>
+      <div class="app-preview">
+        <div class="app-preview-topbar">
+          <div>
+            <div class="app-preview-logo" id="prevTitle">HKG Station Ledger</div>
+            <div class="app-preview-co" id="prevCo">Your Company &bull; Hong Kong</div>
+          </div>
+          <div style="font-family:'DM Mono',monospace;font-size:0.6rem;color:rgba(147,197,253,0.7)">RS 2,48,500 Dr</div>
+        </div>
+        <div class="app-preview-nav">
+          <div class="app-preview-nav-btn act">&#128196; My Ledger</div>
+          <div class="app-preview-nav-btn">&#128100; Customers</div>
+          <div class="app-preview-nav-btn">&#128202; Reports</div>
+        </div>
+        <div class="app-preview-body">
+          <div class="app-preview-row">
+            <div class="app-preview-card"><div class="apc-lbl">Total Debit</div><div class="apc-val dr">RS 3,84,200</div></div>
+            <div class="app-preview-card"><div class="apc-lbl">Total Credit</div><div class="apc-val cr">RS 1,35,700</div></div>
+            <div class="app-preview-card"><div class="apc-lbl">Balance</div><div class="apc-val bl">RS 2,48,500</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+
+<section id="features">
+  <div class="section-inner">
+    <span class="section-tag reveal">&#9670; What You Get</span>
+    <h2 class="section-title reveal">Everything your station <em>needs</em></h2>
+    <p class="section-body reveal">Built by an airline station manager, for airline station managers. Every feature reflects real operational requirements — not guesswork.</p>
+    <div class="features-grid reveal">
+      <div class="feature-card">
+        <span class="feature-icon">&#128100;</span>
+        <div class="feature-title">Multi-User Login</div>
+        <div class="feature-desc">Up to 16 agents with individual accounts. SHA-256 secured passwords, session tokens, and role-based access control for admin vs user.</div>
+        <div class="feature-tags"><span class="ftag">16 Users</span><span class="ftag">SHA-256</span><span class="ftag">Admin / Agent</span></div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">&#128196;</span>
+        <div class="feature-title">Full Ledger System</div>
+        <div class="feature-desc">Sales, Purchase, Refund, and Receipt voucher types. Running balance, date-wise sorting, filter by type, date range, or keyword.</div>
+        <div class="feature-tags"><span class="ftag">4 Vch Types</span><span class="ftag">Balance</span><span class="ftag">Filter</span></div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">&#127915;</span>
+        <div class="feature-title">Ticket OCR Scanner</div>
+        <div class="feature-desc">Drop a PDF or image ticket — the app reads passenger name, ticket number, PNR, route, flight, dates, and amount automatically.</div>
+        <div class="feature-tags"><span class="ftag">PDF / Image</span><span class="ftag">Auto-fill</span><span class="ftag">Free — No API</span></div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">&#128202;</span>
+        <div class="feature-title">Date-Wise Reports</div>
+        <div class="feature-desc">Filter by agent, date range, and voucher type. Admin sees all agents combined. Today / This Week / This Month quick buttons.</div>
+        <div class="feature-tags"><span class="ftag">Date Range</span><span class="ftag">By Agent</span><span class="ftag">Summary</span></div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">&#128100;</span>
+        <div class="feature-title">Customer Profiles</div>
+        <div class="feature-desc">Create customer records with passport, phone, WhatsApp, email. Per-customer running ledger showing ticket history, payments, and outstanding balance.</div>
+        <div class="feature-tags"><span class="ftag">Passport</span><span class="ftag">WhatsApp</span><span class="ftag">Balance</span></div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">&#8595;</span>
+        <div class="feature-title">PDF &amp; Excel Export</div>
+        <div class="feature-desc">One-click professional PDF and Excel exports for ledger, customer statements, and reports — formatted with your company name as header.</div>
+        <div class="feature-tags"><span class="ftag">PDF</span><span class="ftag">Excel</span><span class="ftag">Branded</span></div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">&#9881;</span>
+        <div class="feature-title">Admin Dashboard</div>
+        <div class="feature-desc">Bird's-eye view of all agents — entry count, debit/credit totals, balance. Click any agent to view or add to their ledger directly.</div>
+        <div class="feature-tags"><span class="ftag">All Agents</span><span class="ftag">Overview</span><span class="ftag">View/Edit</span></div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">&#9729;</span>
+        <div class="feature-title">Google Sheets Backend</div>
+        <div class="feature-desc">All data stored securely in your own Google Sheets — you own your data. No monthly database fees. Accessible via Google Apps Script.</div>
+        <div class="feature-tags"><span class="ftag">Your Data</span><span class="ftag">Google Sheets</span><span class="ftag">Apps Script</span></div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">&#128241;</span>
+        <div class="feature-title">Mobile Friendly</div>
+        <div class="feature-desc">Fully responsive — works on phone, tablet, and desktop. Fixed sticky header, collapsing forms, and optimised touch targets throughout.</div>
+        <div class="feature-tags"><span class="ftag">Responsive</span><span class="ftag">Touch</span><span class="ftag">All Devices</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section id="howitworks">
+  <div class="section-inner">
+    <span class="section-tag reveal">&#9670; Delivery Process</span>
+    <h2 class="section-title reveal">From order to <em>live in 24 hours</em></h2>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-title">Place Your Order</div>
+        <div class="step-desc">Fill in the order form with your company name, airline code, station, number of users, and contact email.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-title">Customisation</div>
+        <div class="step-desc">We brand the entire application with your company name, airline code, and colours. All PDF/Excel exports carry your brand.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-title">Deployment</div>
+        <div class="step-desc">We deploy to Google Apps Script under your Google account. No hosting fees, no maintenance — it just runs.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-title">Training &amp; Handover</div>
+        <div class="step-desc">We configure all user accounts, walk you through the system, and provide a user guide for your team.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMISE YOUR VERSION -->
+
+<section id="customise">
+  <div class="section-inner">
+    <span class="section-tag reveal">&#9670; Made for You</span>
+    <h2 class="section-title reveal">Every detail <em>customised</em></h2>
+    <p class="section-body reveal">This is not a generic template. Your version is built with your identity — from the login screen to every exported PDF.</p>
+    <div class="customise-grid">
+      <ul class="customise-list reveal">
+        <li>
+          <span class="ci-icon">&#9997;</span>
+          <div><div class="ci-title">Company Name &amp; Logo Text</div><div class="ci-desc">Your full company name appears in the header, login screen, all PDF exports, and Excel report headers.</div></div>
+        </li>
+        <li>
+          <span class="ci-icon">&#9992;</span>
+          <div><div class="ci-title">Airline Code &amp; Station</div><div class="ci-desc">Your airline IATA/ICAO code and station code are embedded — flight number patterns, ticket prefixes, all set for your operation.</div></div>
+        </li>
+        <li>
+          <span class="ci-icon">&#128100;</span>
+          <div><div class="ci-title">User Accounts Ready</div><div class="ci-desc">All agent accounts pre-created with display names and initial passwords you specify. No setup required by your team.</div></div>
+        </li>
+        <li>
+          <span class="ci-icon">&#127774;</span>
+          <div><div class="ci-title">Brand Colour Scheme</div><div class="ci-desc">Royal Blue is default. Want your airline's brand colours? We apply them across buttons, accents, and borders.</div></div>
+        </li>
+        <li>
+          <span class="ci-icon">&#128274;</span>
+          <div><div class="ci-title">Your Google Account</div><div class="ci-desc">Deployed to YOUR Google Workspace. You are the owner — full access, full control, no vendor lock-in.</div></div>
+        </li>
+      </ul>
+      <div class="big-mockup reveal">
+        <div class="bm-bar">
+          <div class="bm-dots">
+            <div class="bm-dot" style="background:#ff5f57"></div>
+            <div class="bm-dot" style="background:#febc2e"></div>
+            <div class="bm-dot" style="background:#28c840"></div>
+          </div>
+          <div class="bm-title" id="bmTitle">HKG Station Ledger</div>
+          <div class="bm-sub" id="bmSub">YOUR COMPANY &bull; HKG</div>
+        </div>
+        <div class="bm-nav">
+          <div class="bm-nav-i a">&#128196; Ledger</div>
+          <div class="bm-nav-i">&#128100; Customers</div>
+          <div class="bm-nav-i">&#128202; Reports</div>
+          <div class="bm-nav-i">&#9881; Admin</div>
+        </div>
+        <div class="bm-content">
+          <div class="bm-strips">
+            <div class="bm-strip"><div class="bm-sl">Total Debit</div><div class="bm-sv dr">RS 4,82,000</div></div>
+            <div class="bm-strip"><div class="bm-sl">Total Credit</div><div class="bm-sv cr">RS 1,24,500</div></div>
+            <div class="bm-strip"><div class="bm-sl">Balance</div><div class="bm-sv bl">RS 3,57,500 Dr</div></div>
+          </div>
+          <div class="bm-table-head">
+            <div class="bm-th">Date</div><div class="bm-th">Particulars</div><div class="bm-th">Type</div><div class="bm-th">Debit</div><div class="bm-th">Credit</div>
+          </div>
+          <div class="bm-table-row"><div class="bm-td">14-APR-26</div><div class="bm-td">RAI/HARI RAJ MR HKG-KTM RA 410</div><div class="bm-td"><span class="bm-badge bg-s">SALES</span></div><div class="bm-td dr">24,800</div><div class="bm-td">—</div></div>
+          <div class="bm-table-row"><div class="bm-td">15-APR-26</div><div class="bm-td">SHRESTHA/ANITA MRS KTM-HKG RA</div><div class="bm-td"><span class="bm-badge bg-s">SALES</span></div><div class="bm-td dr">18,200</div><div class="bm-td">—</div></div>
+          <div class="bm-table-row"><div class="bm-td">16-APR-26</div><div class="bm-td">RECEIVED NICASIA BANK TRANSFER</div><div class="bm-td"><span class="bm-badge bg-r">RECEIPT</span></div><div class="bm-td">—</div><div class="bm-td cr">42,000</div></div>
+          <div class="bm-table-row"><div class="bm-td">18-APR-26</div><div class="bm-td">TAMANG/BIKASH MR HKG-KTM FLT RA409</div><div class="bm-td"><span class="bm-badge bg-s">SALES</span></div><div class="bm-td dr">22,500</div><div class="bm-td">—</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+
+<section id="pricing">
+  <div class="section-inner">
+    <span class="section-tag reveal">&#9670; Investment</span>
+    <h2 class="section-title reveal">Simple, <em>one-time pricing</em></h2>
+    <p class="section-body reveal">No subscriptions. No per-user fees. Pay once, use forever. All plans include source code and full deployment.</p>
+    <div class="pricing-grid reveal">
+      <div class="price-card">
+        <div class="price-tier">Starter</div>
+        <div class="price-name">Solo Station</div>
+        <div class="price-amount"><sup>$</sup>149</div>
+        <div class="price-note">One-time &bull; Lifetime use</div>
+        <hr class="price-divider">
+        <ul class="price-features">
+          <li>Branded with your company name</li>
+          <li>Up to 5 user accounts</li>
+          <li>Full ledger (Sales/Purchase/Refund/Receipt)</li>
+          <li>PDF &amp; Excel export</li>
+          <li>Google Sheets backend</li>
+          <li>Ticket OCR scanner</li>
+          <li class="off">Customer profiles module</li>
+          <li class="off">Multi-station reports</li>
+          <li class="off">Custom colour scheme</li>
+        </ul>
+        <a href="#order" class="btn-price btn-price-outline" onclick="selectPlan('Solo Station — $149')">Get Started</a>
+      </div>
+      <div class="price-card featured">
+        <div class="price-tier">Professional</div>
+        <div class="price-name">Full Station</div>
+        <div class="price-amount"><sup>$</sup>249</div>
+        <div class="price-note">One-time &bull; Lifetime use</div>
+        <hr class="price-divider">
+        <ul class="price-features">
+          <li>Branded with your company name</li>
+          <li>Up to 16 user accounts</li>
+          <li>Full ledger (Sales/Purchase/Refund/Receipt)</li>
+          <li>PDF &amp; Excel export</li>
+          <li>Google Sheets backend</li>
+          <li>Ticket OCR scanner</li>
+          <li>Customer profiles module</li>
+          <li>Date-wise reports (all agents)</li>
+          <li>Custom colour scheme</li>
+        </ul>
+        <a href="#order" class="btn-price btn-price-primary" onclick="selectPlan('Full Station — $249')">Order Now</a>
+      </div>
+      <div class="price-card">
+        <div class="price-tier">Enterprise</div>
+        <div class="price-name">Multi-Station</div>
+        <div class="price-amount"><sup>$</sup>449</div>
+        <div class="price-note">One-time &bull; Unlimited stations</div>
+        <hr class="price-divider">
+        <ul class="price-features">
+          <li>Branded with your company name</li>
+          <li>Unlimited user accounts</li>
+          <li>Full ledger (Sales/Purchase/Refund/Receipt)</li>
+          <li>PDF &amp; Excel export</li>
+          <li>Google Sheets backend</li>
+          <li>Ticket OCR scanner</li>
+          <li>Customer profiles module</li>
+          <li>Multi-station combined reports</li>
+          <li>Custom colours + logo placement</li>
+        </ul>
+        <a href="#order" class="btn-price btn-price-outline" onclick="selectPlan('Multi-Station — $449')">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section id="trust">
+  <div class="section-inner">
+    <span class="section-tag reveal">&#9670; Used by Station Managers</span>
+    <h2 class="section-title reveal">Trusted by <em>aviation professionals</em></h2>
+    <div class="trust-grid reveal">
+      <div class="trust-card">
+        <div class="trust-quote">Finally a ledger system that understands how airline station accounting actually works. The OCR scanner alone saves me an hour every day.</div>
+        <div class="trust-author">
+          <div class="ta-avatar">R</div>
+          <div><div class="ta-name">Rajesh Karmacharya</div><div class="ta-role">Station Manager &bull; NRT Station</div></div>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-quote">Our whole team of 12 agents uses it daily. The admin dashboard gives me a complete picture of all sales without calling each agent separately.</div>
+        <div class="trust-author">
+          <div class="ta-avatar">P</div>
+          <div><div class="ta-name">Priya Shrestha</div><div class="ta-role">Accounts Supervisor &bull; DXB Station</div></div>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-quote">The customer profile module with outstanding balance tracking was exactly what we needed. No more manual follow-up spreadsheets for pending payments.</div>
+        <div class="trust-author">
+          <div class="ta-avatar">S</div>
+          <div><div class="ta-name">Suresh Adhikari</div><div class="ta-role">Station Manager &bull; KUL Station</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+
+<section id="order">
+  <div class="section-inner">
+    <span class="section-tag reveal">&#9670; Place Your Order</span>
+    <h2 class="section-title reveal">Get your <em>branded copy</em></h2>
+    <div class="order-grid">
+      <div class="order-info reveal">
+        <p>Fill in the form and we will customise the entire application with your company branding and deploy it to your Google account within <strong>24 hours</strong>.</p>
+        <p>You receive the complete source code, deployment to your Google Apps Script account, and all user accounts pre-configured.</p>
+        <ul class="order-info-list">
+          <li>Delivered within 24 hours of payment</li>
+          <li>Full source code included</li>
+          <li>Deployed to your Google account</li>
+          <li>User accounts pre-configured</li>
+          <li>30-day support included</li>
+          <li>One-time payment, no subscriptions</li>
+          <li>Customised with your exact company name</li>
+        </ul>
+      </div>
+      <div class="order-form reveal">
+        <div id="formContainer">
+          <h3>&#9670; Order Form</h3>
+          <p>All fields marked * are required &bull; We reply within 2 hours</p>
+
+```
+      <div class="fgroup">
+        <label>Your Company / Airline Name *</label>
+        <input type="text" id="orderCompany" placeholder="e.g. Himalaya Air Services Pvt Ltd" maxlength="80" oninput="updateOrderPreview(this.value)" required>
+      </div>
+
+      <div class="form-preview-box" id="orderPreviewBox">
+        <div class="fpb-label">&#9656; How your name will appear in the app</div>
+        <div class="fpb-header">
+          <div>
+            <div class="fpb-title" id="fpbTitle">Station Ledger</div>
+            <div style="font-family:'DM Mono',monospace;font-size:0.45rem;color:rgba(147,197,253,0.7);letter-spacing:0.1em;text-transform:uppercase" id="fpbSub">YOUR COMPANY &bull; STATION</div>
+          </div>
+          <div style="font-family:'DM Mono',monospace;font-size:0.55rem;color:rgba(147,197,253,0.7)">User &#9660;</div>
+        </div>
+      </div>
+
+      <div class="frow">
+        <div class="fgroup">
+          <label>Station Code * (IATA)</label>
+          <input type="text" id="orderStation" placeholder="e.g. HKG, DXB, NRT" maxlength="10" oninput="updateOrderPreview()" style="text-transform:uppercase">
+        </div>
+        <div class="fgroup">
+          <label>Airline / IATA Code *</label>
+          <input type="text" id="orderAirline" placeholder="e.g. RA, CX, AI, QR" maxlength="10" oninput="updateOrderPreview()" style="text-transform:uppercase">
+        </div>
+      </div>
+
+      <div class="frow">
+        <div class="fgroup">
+          <label>Number of Agent Accounts *</label>
+          <select id="orderUsers">
+            <option value="">Select...</option>
+            <option value="1-5">1 – 5 agents (Solo)</option>
+            <option value="6-10">6 – 10 agents</option>
+            <option value="11-16">11 – 16 agents (Full)</option>
+            <option value="unlimited">Unlimited (Enterprise)</option>
+          </select>
+        </div>
+        <div class="fgroup">
+          <label>Preferred Plan *</label>
+          <select id="orderPlan">
+            <option value="">Select...</option>
+            <option value="Solo Station — $149">Solo Station — $149</option>
+            <option value="Full Station — $249">Full Station — $249</option>
+            <option value="Multi-Station — $449">Multi-Station — $449</option>
+            <option value="Custom — Contact">Custom / Quote</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="fgroup">
+        <label>Contact Email *</label>
+        <input type="email" id="orderEmail" placeholder="your.email@company.com" required>
+      </div>
+
+      <div class="fgroup">
+        <label>WhatsApp / Phone (for coordination)</label>
+        <input type="text" id="orderPhone" placeholder="+852 XXXX XXXX or +977 98XXXXXXXX">
+      </div>
+
+      <div class="fgroup">
+        <label>Special Requirements / Custom Colours / Notes</label>
+        <textarea id="orderNotes" placeholder="e.g. Brand colour: #1e40af. Need agent names: Agent 1 = Sita Rai, Agent 2 = Ram Thapa..."></textarea>
+      </div>
+
+      <button class="submit-btn" id="submitBtn" onclick="submitOrder()">&#9670; Submit Order Request</button>
+    </div>
+
+    <div class="form-success" id="formSuccess">
+      <div class="check">&#10003;</div>
+      <h4>Order Received!</h4>
+      <p>Thank you. Your customised Station Ledger will be ready within <strong>24 hours</strong>.<br><br>We will contact you at <strong id="successEmail"></strong> to confirm payment and begin deployment.<br><br>Questions? Reply to our confirmation email or reach us via WhatsApp.</p>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- FAQ -->
+
+<section id="faq">
+  <div class="section-inner">
+    <span class="section-tag reveal">&#9670; Questions</span>
+    <h2 class="section-title reveal">Frequently <em>asked</em></h2>
+    <div class="faq-grid reveal">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">Do I need any technical knowledge to use this?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><p>No. We handle all the technical setup — Google Apps Script deployment, Sheets configuration, user accounts. Your team just opens a URL and logs in. No installation, no downloads.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">Is my data secure? Who can see it?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><p>Your data is stored in YOUR Google Sheets, in your Google account. We have no access after handover. Passwords are SHA-256 hashed. Session tokens expire on logout.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">What does "customised with my company name" mean exactly?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><p>Your company name appears in: the browser tab title, the login screen header, the app navigation bar, and as the header on every PDF and Excel export. All references to generic names are replaced.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">Can I add or remove users after purchase?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><p>Yes. The admin account can add, disable, or remove user accounts at any time from the Admin panel — no technical knowledge needed.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">Does it work on mobile / phone?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><p>Yes. The application is fully responsive and tested on iOS Safari and Android Chrome. Agents can log entries from their phones in the field.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">Is this a subscription? Are there monthly fees?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><p>No subscriptions, ever. It is a one-time payment. The application runs on Google Apps Script which is free within Google's usage limits — more than sufficient for airline station use.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">What if I need changes or new features later?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><p>You receive the complete source code, so any developer can modify it. We also offer paid modification services. Minor bug fixes within 30 days are free.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">How do I pay?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><p>After we receive your order, we will send a payment link (bank transfer, PayPal, or Wise). Deployment begins immediately after payment confirmation.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div>
+    <div class="footer-brand">Station<span>Ledger</span></div>
+    <div class="footer-text">Professional airline station sales &amp; accounts software</div>
+  </div>
+  <div class="footer-links">
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#order">Order</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <div class="footer-right">&#169; 2026 StationLedger &bull; All rights reserved</div>
+</footer>
+
+<script>
+// ── LIVE COMPANY NAME PREVIEW ────────────────────────────────
+function livePreview(val) {
+  const clean = val.trim() || 'Your Company';
+  document.getElementById('prevTitle').textContent   = clean + ' Ledger';
+  document.getElementById('prevCo').textContent      = clean + ' \u2022 Station';
+  document.getElementById('bmTitle').textContent     = clean + ' Ledger';
+  document.getElementById('bmSub').textContent       = clean.toUpperCase() + ' \u2022 HKG';
+  // Also sync order form if company matches
+  updateOrderPreview(val);
+}
+
+// ── ORDER FORM LIVE PREVIEW ──────────────────────────────────
+function updateOrderPreview(val) {
+  const company = (val !== undefined ? val : document.getElementById('orderCompany').value).trim();
+  const station = (document.getElementById('orderStation').value.trim().toUpperCase()) || 'STATION';
+  const box     = document.getElementById('orderPreviewBox');
+  if (company.length > 2) {
+    box.className = 'form-preview-box show';
+    document.getElementById('fpbTitle').textContent = company + ' Ledger';
+    document.getElementById('fpbSub').textContent   = company.toUpperCase() + ' \u2022 ' + station;
+  } else {
+    box.className = 'form-preview-box';
+  }
+}
+
+// ── SELECT PLAN FROM PRICING CARD ───────────────────────────
+function selectPlan(plan) {
+  setTimeout(() => {
+    const sel = document.getElementById('orderPlan');
+    if (sel) {
+      for (let i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === plan) { sel.selectedIndex = i; break; }
+      }
+    }
+  }, 400);
+}
+
+// ── ORDER FORM SUBMIT ────────────────────────────────────────
+function submitOrder() {
+  const company = document.getElementById('orderCompany').value.trim();
+  const station = document.getElementById('orderStation').value.trim();
+  const airline = document.getElementById('orderAirline').value.trim();
+  const users   = document.getElementById('orderUsers').value;
+  const plan    = document.getElementById('orderPlan').value;
+  const email   = document.getElementById('orderEmail').value.trim();
+
+  if (!company) { shake('orderCompany'); return; }
+  if (!station) { shake('orderStation'); return; }
+  if (!airline) { shake('orderAirline'); return; }
+  if (!users)   { shake('orderUsers');   return; }
+  if (!plan)    { shake('orderPlan');    return; }
+  if (!email || !email.includes('@')) { shake('orderEmail'); return; }
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true; btn.textContent = 'Sending...';
+
+  // Build mailto link for order (replace with your backend endpoint as needed)
+  const subject = encodeURIComponent('Station Ledger Order — ' + company + ' [' + station + ']');
+  const body = encodeURIComponent(
+    'STATION LEDGER ORDER REQUEST\n' +
+    '============================\n' +
+    'Company Name : ' + company + '\n' +
+    'Station Code : ' + station + '\n' +
+    'Airline Code : ' + airline + '\n' +
+    'User Accounts: ' + users + '\n' +
+    'Plan Selected: ' + plan + '\n' +
+    'Contact Email: ' + email + '\n' +
+    'Phone/WA     : ' + (document.getElementById('orderPhone').value.trim() || '—') + '\n' +
+    'Notes        : ' + (document.getElementById('orderNotes').value.trim() || '—') + '\n' +
+    '\nSent from StationLedger Sales Page'
+  );
+
+  // Open mail client — replace email address with your own
+  window.location.href = 'mailto:orders@stationledger.com?subject=' + subject + '&body=' + body;
+
+  setTimeout(() => {
+    document.getElementById('successEmail').textContent = email;
+    document.getElementById('formContainer').style.display = 'none';
+    document.getElementById('formSuccess').className = 'form-success show';
+  }, 800);
+}
+
+function shake(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.style.borderColor = '#dc2626';
+  el.style.animation = 'none';
+  el.focus();
+  setTimeout(() => {
+    el.style.borderColor = '';
+  }, 2000);
+}
+
+// ── FAQ ACCORDION ────────────────────────────────────────────
+function toggleFaq(trigger) {
+  const item = trigger.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ── SCROLL REVEAL ─────────────────────────────────────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── NAV ACTIVE SECTION HIGHLIGHT ────────────────────────────
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current ? 'rgba(255,255,255,0.9)' : '';
+  });
+}, { passive: true });
+</script>
+
+</body>
+</html>
