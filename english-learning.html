@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Fun Zone - Classes 2 to 5</title>
+<style>
+  :root {
+    --primary: #4C6EF5;
+    --secondary: #F76707;
+    --success: #37B24D;
+    --danger: #F03E3E;
+    --warning: #F59F00;
+    --purple: #7950F2;
+    --pink: #E64980;
+    --teal: #0CA678;
+    --bg: #F0F4FF;
+    --card: #FFFFFF;
+    --text: #212529;
+    --muted: #868E96;
+    --radius: 16px;
+    --shadow: 0 4px 20px rgba(0,0,0,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #4C6EF5 0%, #7950F2 100%);
+    color: white;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 12px rgba(76,110,245,0.4);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  header h1 span { color: #FFD43B; }
+
+  .class-selector {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .class-btn {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: 2px solid rgba(255,255,255,0.4);
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: all 0.2s;
+  }
+
+  .class-btn:hover, .class-btn.active {
+    background: #FFD43B;
+    color: #212529;
+    border-color: #FFD43B;
+    transform: scale(1.08);
+  }
+
+  .score-badge {
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: white;
+    white-space: nowrap;
+  }
+
+  .score-badge span { color: #FFD43B; }
+
+  /* ── NAV TABS ── */
+  .nav-tabs {
+    display: flex;
+    gap: 0;
+    background: white;
+    border-bottom: 3px solid #E9ECEF;
+    overflow-x: auto;
+    padding: 0 24px;
+  }
+
+  .nav-tab {
+    padding: 14px 24px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--muted);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+    transition: all 0.2s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-tab:hover { color: var(--primary); }
+  .nav-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+  .nav-tab .icon { font-size: 1.2rem; }
+
+  /* ── MAIN CONTENT ── */
+  main {
+    padding: 24px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* ── SECTION ── */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+
+  .card-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* ── TOPIC GRID ── */
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .topic-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px 16px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: all 0.25s;
+    border: 3px solid transparent;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .topic-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.15);
+  }
+
+  .topic-card.active {
+    border-color: var(--primary);
+    transform: translateY(-4px);
+  }
+
+  .topic-card .emoji { font-size: 2.4rem; margin-bottom: 10px; }
+  .topic-card .label { font-weight: 700; font-size: 0.9rem; color: var(--text); }
+  .topic-card .progress-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #DEE2E6;
+    position: absolute;
+    top: 10px; right: 10px;
+  }
+  .topic-card.done .progress-dot { background: var(--success); }
+
+  /* ── VOCAB WORD DISPLAY ── */
+  .word-display {
+    text-align: center;
+    padding: 32px 24px;
+    background: linear-gradient(135deg, #F0F4FF, #E8EDFF);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+  }
+
+  .word-display .word-emoji { font-size: 5rem; margin-bottom: 12px; }
+  .word-display .word-text {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--primary);
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+
+  .word-display .word-type {
+    display: inline-block;
+    background: var(--secondary);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .word-display .word-meaning {
+    font-size: 1.1rem;
+    color: #495057;
+    margin-bottom: 8px;
+  }
+
+  .word-display .word-sentence {
+    font-size: 1rem;
+    color: #868E96;
+    font-style: italic;
+  }
+
+  .word-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 700;
+    transition: all 0.2s;
+  }
+
+  .btn:hover { transform: scale(1.04); }
+  .btn:active { transform: scale(0.97); }
+
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-secondary { background: var(--secondary); color: white; }
+  .btn-success { background: var(--success); color: white; }
+  .btn-outline { background: white; color: var(--primary); border: 2px solid var(--primary); }
+  .btn-icon { background: #E9ECEF; color: var(--text); padding: 10px 16px; }
+  .btn-sm { padding: 8px 16px; font-size: 0.85rem; }
+
+  .word-counter {
+    font-weight: 700;
+    color: var(--muted);
+    font-size: 0.95rem;
+    min-width: 80px;
+    text-align: center;
+  }
+
+  /* ── QUIZ ── */
+  .quiz-question {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .quiz-option {
+    background: #F8F9FA;
+    border: 2px solid #DEE2E6;
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .quiz-option:hover { border-color: var(--primary); background: #EEF2FF; }
+  .quiz-option.correct { border-color: var(--success); background: #D3F9D8; color: var(--success); }
+  .quiz-option.wrong { border-color: var(--danger); background: #FFE3E3; color: var(--danger); }
+  .quiz-option:disabled { cursor: default; }
+
+  .quiz-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 10px;
+    background: #E9ECEF;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--purple));
+    border-radius: 5px;
+    transition: width 0.4s ease;
+  }
+
+  .quiz-score-text {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ── FILL IN BLANKS ── */
+  .blank-sentence {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 2.2;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .blank-input {
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    width: 120px;
+    text-align: center;
+    color: var(--primary);
+    outline: none;
+    transition: all 0.2s;
+  }
+
+  .blank-input:focus { box-shadow: 0 0 0 3px rgba(76,110,245,0.2); }
+  .blank-input.correct { border-color: var(--success); color: var(--success); background: #D3F9D8; }
+  .blank-input.wrong { border-color: var(--danger); color: var(--danger); background: #FFE3E3; }
+
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .word-chip {
+    background: #EEF2FF;
+    border: 2px solid #C5D0FA;
+    border-radius: 20px;
+    padding: 8px 18px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--primary);
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  .word-chip:hover { background: var(--primary); color: white; border-color: var(--primary); }
+  .word-chip.used { opacity: 0.35; cursor: default; text-decoration: line-through; }
+
+  /* ── MATCHING ── */
+  .match-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .match-col { display: flex; flex-direction: column; gap: 10px; }
+  .match-col-title {
+    font-weight: 800;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 4px;
+    text-align: center;
+  }
+
+  .match-item {
+    background: #F8F9FA;
+    border: 2px solid #DEE2E6;
+    border-radius: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+  }
+
+  .match-item:hover { border-color: var(--primary); background: #EEF2FF; }
+  .match-item.selected { border-color: var(--primary); background: #EEF2FF; color: var(--primary); }
+  .match-item.matched { border-color: var(--success); background: #D3F9D8; color: var(--success); cursor: default; }
+  .match-item.wrong-match { border-color: var(--danger); background: #FFE3E3; animation: shake 0.4s; }
+
+  /* ── GRAMMAR RULE ── */
+  .rule-box {
+    background: linear-gradient(135deg, #FFF3BF, #FFEC99);
+    border: 2px solid #FFD43B;
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .rule-box .rule-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #7C4300;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rule-box .rule-text { font-size: 0.95rem; color: #5C3300; line-height: 1.7; }
+  .rule-box .rule-example {
+    margin-top: 10px;
+    font-style: italic;
+    color: #7C4300;
+    font-weight: 600;
+  }
+
+  /* ── FEEDBACK TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(120px);
+    padding: 16px 28px;
+    border-radius: 50px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    z-index: 999;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.success { background: var(--success); color: white; }
+  .toast.error { background: var(--danger); color: white; }
+  .toast.info { background: var(--primary); color: white; }
+
+  /* ── RESULT SCREEN ── */
+  .result-screen {
+    text-align: center;
+    padding: 40px 24px;
+  }
+
+  .result-emoji { font-size: 5rem; margin-bottom: 16px; }
+  .result-title { font-size: 1.8rem; font-weight: 900; margin-bottom: 8px; }
+  .result-score { font-size: 1.1rem; color: var(--muted); margin-bottom: 24px; }
+  .result-stars { font-size: 2.5rem; margin-bottom: 24px; letter-spacing: 4px; }
+
+  /* ── WORD OF THE DAY ── */
+  .wod-banner {
+    background: linear-gradient(135deg, #4C6EF5, #7950F2);
+    color: white;
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .wod-emoji { font-size: 3.5rem; }
+  .wod-content { flex: 1; }
+  .wod-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; opacity: 0.8; margin-bottom: 4px; }
+  .wod-word { font-size: 2rem; font-weight: 900; margin-bottom: 6px; color: #FFD43B; }
+  .wod-def { font-size: 0.95rem; opacity: 0.9; }
+
+  /* ── STREAK ── */
+  .streak-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 20px;
+    align-items: center;
+  }
+
+  .streak-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #DEE2E6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .streak-dot.done { background: var(--warning); color: white; }
+  .streak-label { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+  /* ── LOADING ── */
+  .loading { text-align: center; padding: 40px; color: var(--muted); font-size: 1.1rem; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes shake {
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-8px)}
+    40%{transform:translateX(8px)}
+    60%{transform:translateX(-5px)}
+    80%{transform:translateX(5px)}
+  }
+
+  @keyframes pop {
+    0%{transform:scale(0.8);opacity:0}
+    60%{transform:scale(1.08)}
+    100%{transform:scale(1);opacity:1}
+  }
+
+  @keyframes bounce {
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-10px)}
+  }
+
+  .pop { animation: pop 0.35s cubic-bezier(0.34,1.56,0.64,1) both; }
+  .bounce { animation: bounce 0.6s ease infinite; }
+
+  /* ── MISC ── */
+  .divider { border: none; border-top: 2px solid #F1F3F5; margin: 20px 0; }
+
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+
+  .tag-noun { background: #D3F9D8; color: #2B8A3E; }
+  .tag-verb { background: #FFF3BF; color: #7C4300; }
+  .tag-adj  { background: #FFE3E3; color: #C92A2A; }
+  .tag-adv  { background: #E3FAFC; color: #0C7B93; }
+
+  .alphabet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .alpha-btn {
+    background: white;
+    border: 2px solid #DEE2E6;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    color: var(--primary);
+  }
+
+  .alpha-btn:hover { border-color: var(--primary); background: #EEF2FF; transform: scale(1.1); }
+
+  .search-box {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #DEE2E6;
+    border-radius: 12px;
+    font-size: 1rem;
+    margin-bottom: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-box:focus { border-color: var(--primary); }
+
+  .word-list-item {
+    background: white;
+    border: 2px solid #E9ECEF;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .word-list-item:hover { border-color: var(--primary); transform: translateX(4px); }
+  .word-list-item .wli-emoji { font-size: 1.8rem; }
+  .word-list-item .wli-word { font-size: 1.05rem; font-weight: 800; color: var(--primary); }
+  .word-list-item .wli-def { font-size: 0.85rem; color: var(--muted); }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--text);
+  }
+
+  /* color accents per class */
+  .class-2 { --accent: #F76707; }
+  .class-3 { --accent: #37B24D; }
+  .class-4 { --accent: #4C6EF5; }
+  .class-5 { --accent: #7950F2; }
+
+  @media (max-width: 600px) {
+    header { flex-wrap: wrap; gap: 8px; }
+    .quiz-options { grid-template-columns: 1fr; }
+    .match-container { grid-template-columns: 1fr; }
+    .wod-banner { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <h1>&#127891; English <span>Fun Zone</span></h1>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <div class="class-selector">
+      <span style="color:rgba(255,255,255,0.7);font-size:0.82rem;font-weight:700;">CLASS:</span>
+      <button class="class-btn active" onclick="setClass(2)">2</button>
+      <button class="class-btn" onclick="setClass(3)">3</button>
+      <button class="class-btn" onclick="setClass(4)">4</button>
+      <button class="class-btn" onclick="setClass(5)">5</button>
+    </div>
+    <div class="score-badge">&#11088; <span id="totalScore">0</span> pts</div>
+  </div>
+</header>
+
+<!-- NAV TABS -->
+<div class="nav-tabs">
+  <div class="nav-tab active" onclick="showSection('home')"><span class="icon">&#127968;</span> Home</div>
+  <div class="nav-tab" onclick="showSection('vocab')"><span class="icon">&#128214;</span> Vocabulary</div>
+  <div class="nav-tab" onclick="showSection('grammar')"><span class="icon">&#9997;</span> Grammar</div>
+  <div class="nav-tab" onclick="showSection('quiz')"><span class="icon">&#129300;</span> Quiz</div>
+  <div class="nav-tab" onclick="showSection('games')"><span class="icon">&#127918;</span> Games</div>
+</div>
+
+<!-- MAIN -->
+<main>
+
+  <!-- ══════════ HOME ══════════ -->
+  <div id="section-home" class="section active">
+    <div id="wod-banner" class="wod-banner pop"></div>
+
+    <div class="streak-bar">
+      <span class="streak-label">&#128293; Daily Streak:</span>
+      <div id="streakDots"></div>
+    </div>
+
+    <div class="topic-grid" id="homeTopics"></div>
+
+    <div class="card">
+      <div class="card-title">&#127775; Quick Tips for Today</div>
+      <div id="dailyTip" style="font-size:1rem;line-height:1.7;color:#495057;"></div>
+    </div>
+  </div>
+
+  <!-- ══════════ VOCABULARY ══════════ -->
+  <div id="section-vocab" class="section">
+    <div class="section-header">
+      <div class="section-title">&#128214; Vocabulary</div>
+      <button class="btn btn-outline btn-sm" onclick="openVocabList()">&#128196; Word List</button>
+    </div>
+
+    <!-- Topic selector -->
+    <div id="vocabTopics" class="topic-grid"></div>
+
+    <!-- Word viewer -->
+    <div id="vocabViewer" style="display:none;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <button class="btn btn-icon btn-sm" onclick="closeVocabViewer()">&#8592; Back</button>
+        <div id="vocabTopicTitle" style="font-weight:800;font-size:1.1rem;"></div>
+      </div>
+
+      <div id="vocabWordDisplay" class="word-display pop"></div>
+
+      <div class="word-nav">
+        <button class="btn btn-icon" onclick="prevWord()">&#9664; Prev</button>
+        <span class="word-counter" id="wordCounter"></span>
+        <button class="btn btn-icon" onclick="nextWord()">Next &#9654;</button>
+      </div>
+
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="startVocabQuiz()">&#129300; Quiz This Topic</button>
+        <button class="btn btn-secondary" onclick="startFillBlanks()">&#9997; Fill Blanks</button>
+      </div>
+    </div>
+
+    <!-- Word List Modal -->
+    <div id="vocabListView" style="display:none;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <button class="btn btn-icon btn-sm" onclick="closeVocabList()">&#8592; Back</button>
+        <div style="font-weight:800;font-size:1.1rem;">&#128196; Full Word List</div>
+      </div>
+      <input class="search-box" type="text" placeholder="&#128269; Search words..." oninput="filterWordList(this.value)" />
+      <div id="wordListContainer"></div>
+    </div>
+  </div>
+
+  <!-- ══════════ GRAMMAR ══════════ -->
+  <div id="section-grammar" class="section">
+    <div class="section-title" style="margin-bottom:20px;">&#9997; Grammar Topics</div>
+    <div id="grammarTopics" class="topic-grid"></div>
+
+    <!-- Grammar lesson view -->
+    <div id="grammarLesson" style="display:none;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <button class="btn btn-icon btn-sm" onclick="closeGrammarLesson()">&#8592; Back</button>
+        <div id="grammarLessonTitle" style="font-weight:800;font-size:1.1rem;"></div>
+      </div>
+      <div id="grammarRuleBox" class="rule-box"></div>
+      <div id="grammarExamples" class="card"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="startGrammarQuiz()">&#129300; Quiz This Topic</button>
+        <button class="btn btn-secondary" onclick="startFillBlanks()">&#9997; Fill Blanks</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ QUIZ ══════════ -->
+  <div id="section-quiz" class="section">
+    <div id="quizHome">
+      <div class="section-title" style="margin-bottom:20px;">&#129300; Choose a Quiz</div>
+      <div class="topic-grid" id="quizTopicGrid"></div>
+    </div>
+
+    <div id="quizActive" style="display:none;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <button class="btn btn-icon btn-sm" onclick="exitQuiz()">&#8592; Exit</button>
+        <div id="quizTitle" style="font-weight:800;font-size:1.1rem;"></div>
+      </div>
+      <div class="quiz-progress">
+        <div class="progress-bar"><div class="progress-fill" id="quizProgress"></div></div>
+        <span class="quiz-score-text" id="quizScoreText">0/0</span>
+      </div>
+      <div class="card">
+        <div id="quizQuestionNum" style="font-size:0.85rem;color:var(--muted);margin-bottom:8px;font-weight:700;"></div>
+        <div class="quiz-question" id="quizQuestion"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div id="quizFeedback" style="display:none;padding:14px;border-radius:12px;margin-top:4px;font-weight:600;"></div>
+        <button class="btn btn-primary" id="quizNextBtn" onclick="nextQuizQuestion()" style="display:none;margin-top:12px;">Next Question &#9654;</button>
+      </div>
+    </div>
+
+    <div id="quizResult" style="display:none;">
+      <div class="card result-screen">
+        <div id="resultEmoji" class="result-emoji"></div>
+        <div id="resultTitle" class="result-title"></div>
+        <div id="resultStars" class="result-stars"></div>
+        <div id="resultScore" class="result-score"></div>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="retryQuiz()">&#128257; Try Again</button>
+          <button class="btn btn-outline" onclick="exitQuiz()">&#127968; Home</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ GAMES ══════════ -->
+  <div id="section-games" class="section">
+    <div id="gamesMenu">
+      <div class="section-title" style="margin-bottom:20px;">&#127918; Learning Games</div>
+      <div class="topic-grid">
+        <div class="topic-card" onclick="launchGame('matching')">
+          <div class="emoji">&#129300;</div>
+          <div class="label">Word Match</div>
+        </div>
+        <div class="topic-card" onclick="launchGame('fillblanks')">
+          <div class="emoji">&#9997;</div>
+          <div class="label">Fill Blanks</div>
+        </div>
+        <div class="topic-card" onclick="launchGame('scramble')">
+          <div class="emoji">&#129520;</div>
+          <div class="label">Word Scramble</div>
+        </div>
+        <div class="topic-card" onclick="launchGame('alphabet')">
+          <div class="emoji">&#128288;</div>
+          <div class="label">Alphabet Hunt</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MATCHING GAME -->
+    <div id="gameMatching" style="display:none;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <button class="btn btn-icon btn-sm" onclick="exitGame()">&#8592; Back</button>
+        <div style="font-weight:800;font-size:1.1rem;">&#129300; Word Match</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.9rem;color:var(--muted);margin-bottom:16px;">Match each word with its correct meaning!</div>
+        <div class="match-container">
+          <div>
+            <div class="match-col-title">Words</div>
+            <div class="match-col" id="matchWords"></div>
+          </div>
+          <div>
+            <div class="match-col-title">Meanings</div>
+            <div class="match-col" id="matchMeanings"></div>
+          </div>
+        </div>
+        <div id="matchScore" style="text-align:center;font-weight:700;color:var(--success);font-size:1.1rem;"></div>
+        <div style="text-align:center;margin-top:12px;">
+          <button class="btn btn-primary" onclick="refreshMatching()">&#128257; New Set</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FILL BLANKS GAME -->
+    <div id="gameFillBlanks" style="display:none;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <button class="btn btn-icon btn-sm" onclick="exitGame()">&#8592; Back</button>
+        <div style="font-weight:800;font-size:1.1rem;">&#9997; Fill in the Blanks</div>
+      </div>
+      <div class="card">
+        <div class="quiz-progress">
+          <div class="progress-bar"><div class="progress-fill" id="fbProgress"></div></div>
+          <span class="quiz-score-text" id="fbScoreText">0/0</span>
+        </div>
+        <div id="fbQuestion" class="blank-sentence"></div>
+        <div id="fbWordBank" class="word-bank"></div>
+        <div id="fbFeedback" style="display:none;padding:12px;border-radius:10px;font-weight:600;margin-bottom:12px;"></div>
+        <button class="btn btn-primary" id="fbNextBtn" onclick="nextFillBlank()" style="display:none;">Next &#9654;</button>
+      </div>
+    </div>
+
+    <!-- SCRAMBLE GAME -->
+    <div id="gameScramble" style="display:none;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <button class="btn btn-icon btn-sm" onclick="exitGame()">&#8592; Back</button>
+        <div style="font-weight:800;font-size:1.1rem;">&#129520; Word Scramble</div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:0.9rem;color:var(--muted);margin-bottom:16px;">Unscramble the letters to find the word!</div>
+        <div id="scrambleHint" style="font-size:0.9rem;color:var(--muted);margin-bottom:8px;font-style:italic;"></div>
+        <div id="scrambleLetters" style="font-size:2.5rem;font-weight:900;letter-spacing:8px;color:var(--primary);margin-bottom:20px;"></div>
+        <input id="scrambleInput" class="blank-input" style="width:200px;font-size:1.3rem;" type="text" placeholder="Type here..." onkeydown="if(event.key==='Enter')checkScramble()" />
+        <br><br>
+        <div id="scrambleFeedback" style="font-weight:700;font-size:1rem;margin-bottom:12px;min-height:24px;"></div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="checkScramble()">&#10003; Check</button>
+          <button class="btn btn-outline" onclick="newScramble()">&#9654; Skip</button>
+        </div>
+        <div style="margin-top:16px;font-weight:700;color:var(--muted);">Score: <span id="scrambleScore" style="color:var(--primary);">0</span></div>
+      </div>
+    </div>
+
+    <!-- ALPHABET HUNT -->
+    <div id="gameAlphabet" style="display:none;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <button class="btn btn-icon btn-sm" onclick="exitGame()">&#8592; Back</button>
+        <div style="font-weight:800;font-size:1.1rem;">&#128288; Alphabet Hunt</div>
+      </div>
+      <div class="card">
+        <div style="font-size:0.9rem;color:var(--muted);margin-bottom:16px;">Pick a letter to see words starting with it!</div>
+        <div class="alphabet-grid" id="alphabetGrid"></div>
+        <div id="alphaResults"></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ════════════════════════════════════════════
+//  DATA
+// ════════════════════════════════════════════
+
+const VOCAB_DATA = {
+  2: [
+    { topic: 'Animals', emoji: '🐾',
+      words: [
+        { w:'cat',    e:'🐱', type:'noun', def:'A small furry pet that meows.',         sentence:'The cat sat on the mat.' },
+        { w:'dog',    e:'🐶', type:'noun', def:'A loyal pet that barks.',               sentence:'My dog loves to play fetch.' },
+        { w:'cow',    e:'🐄', type:'noun', def:'A large farm animal that gives milk.',  sentence:'The cow is grazing in the field.' },
+        { w:'bird',   e:'🐦', type:'noun', def:'A creature with wings that can fly.',   sentence:'A bird is singing on the branch.' },
+        { w:'fish',   e:'🐟', type:'noun', def:'An animal that lives in water.',        sentence:'The fish swims in the pond.' },
+        { w:'lion',   e:'🦁', type:'noun', def:'A big wild cat called king of animals.',sentence:'The lion roared loudly.' },
+        { w:'elephant',e:'🐘',type:'noun', def:'The largest land animal with a trunk.', sentence:'The elephant is very big.' },
+        { w:'rabbit', e:'🐰', type:'noun', def:'A small furry animal with long ears.',  sentence:'The rabbit hopped across the garden.' },
+      ]
+    },
+    { topic: 'Fruits', emoji: '🍎',
+      words: [
+        { w:'apple',  e:'🍎', type:'noun', def:'A round red or green fruit.',           sentence:'I eat an apple every day.' },
+        { w:'mango',  e:'🥭', type:'noun', def:'A sweet yellow tropical fruit.',        sentence:'The mango tastes very sweet.' },
+        { w:'banana', e:'🍌', type:'noun', def:'A long yellow curved fruit.',           sentence:'Monkeys love to eat bananas.' },
+        { w:'grape',  e:'🍇', type:'noun', def:'Small round fruit growing in bunches.', sentence:'I like to eat grapes.' },
+        { w:'orange', e:'🍊', type:'noun', def:'A round juicy citrus fruit.',           sentence:'Orange juice is very healthy.' },
+        { w:'guava',  e:'🍈', type:'noun', def:'A small tropical fruit with pink flesh.',sentence:'Guava is rich in vitamins.' },
+      ]
+    },
+    { topic: 'Colors', emoji: '🌈',
+      words: [
+        { w:'red',    e:'🔴', type:'adj',  def:'The color of fire and roses.',         sentence:'The rose is red.' },
+        { w:'blue',   e:'🔵', type:'adj',  def:'The color of the sky and sea.',        sentence:'The sky is bright blue.' },
+        { w:'green',  e:'🟢', type:'adj',  def:'The color of leaves and grass.',       sentence:'The leaves are green.' },
+        { w:'yellow', e:'🟡', type:'adj',  def:'The color of the sun and bananas.',    sentence:'The sunflower is yellow.' },
+        { w:'white',  e:'⚪', type:'adj',  def:'The color of snow and clouds.',        sentence:'The cloud is white.' },
+        { w:'black',  e:'⚫', type:'adj',  def:'The darkest color, like the night.',   sentence:'The night sky is black.' },
+        { w:'pink',   e:'🩷', type:'adj',  def:'A light red color.',                   sentence:'Her dress is pink.' },
+        { w:'purple', e:'🟣', type:'adj',  def:'A mix of red and blue.',               sentence:'The grapes are purple.' },
+      ]
+    },
+    { topic: 'Body Parts', emoji: '🦷',
+      words: [
+        { w:'head',   e:'🗣️', type:'noun', def:'The top part of your body.',           sentence:'I wear a hat on my head.' },
+        { w:'eye',    e:'👁️', type:'noun', def:'The part you use to see.',             sentence:'She has beautiful brown eyes.' },
+        { w:'nose',   e:'👃', type:'noun', def:'The part on your face for smelling.',  sentence:'I smell flowers with my nose.' },
+        { w:'hand',   e:'🤚', type:'noun', def:'The part at the end of your arm.',     sentence:'I write with my right hand.' },
+        { w:'leg',    e:'🦵', type:'noun', def:'The limb you use to walk.',            sentence:'I run with my legs.' },
+        { w:'ear',    e:'👂', type:'noun', def:'The part of the body for hearing.',    sentence:'I hear music with my ears.' },
+      ]
+    },
+  ],
+  3: [
+    { topic: 'Vegetables', emoji: '🥕',
+      words: [
+        { w:'carrot',  e:'🥕', type:'noun', def:'An orange root vegetable.',              sentence:'Rabbits love to eat carrots.' },
+        { w:'tomato',  e:'🍅', type:'noun', def:'A red juicy fruit used in cooking.',     sentence:'I put tomato in my salad.' },
+        { w:'potato',  e:'🥔', type:'noun', def:'A starchy vegetable that grows underground.',sentence:'We made potato chips.' },
+        { w:'onion',   e:'🧅', type:'noun', def:'A vegetable that makes your eyes water.', sentence:'Onion gives flavour to food.' },
+        { w:'spinach', e:'🥬', type:'noun', def:'A leafy green vegetable.',               sentence:'Spinach makes you strong.' },
+        { w:'cabbage', e:'🥦', type:'noun', def:'A round leafy vegetable.',               sentence:'We had cabbage in our soup.' },
+      ]
+    },
+    { topic: 'Weather', emoji: '⛅',
+      words: [
+        { w:'rain',    e:'🌧️', type:'noun', def:'Water drops falling from clouds.',      sentence:'We need an umbrella in the rain.' },
+        { w:'sun',     e:'☀️', type:'noun', def:'The bright star that gives us light.',   sentence:'The sun rises in the east.' },
+        { w:'wind',    e:'💨', type:'noun', def:'Air moving fast across the land.',       sentence:'The wind blew the leaves away.' },
+        { w:'cloud',   e:'☁️', type:'noun', def:'White fluffy mass in the sky.',         sentence:'Dark clouds mean it will rain.' },
+        { w:'snow',    e:'❄️', type:'noun', def:'White frozen water falling from sky.',  sentence:'Children play in the snow.' },
+        { w:'storm',   e:'⛈️', type:'noun', def:'Very bad weather with heavy rain.',    sentence:'The storm broke the tree.' },
+        { w:'foggy',   e:'🌫️', type:'adj',  def:'Hard to see because of mist in air.',  sentence:'It was foggy on the mountain.' },
+      ]
+    },
+    { topic: 'Action Words', emoji: '🏃',
+      words: [
+        { w:'run',     e:'🏃', type:'verb', def:'To move your legs very quickly.',       sentence:'I run to school every day.' },
+        { w:'jump',    e:'🦘', type:'verb', def:'To push yourself off the ground.',      sentence:'She can jump very high.' },
+        { w:'swim',    e:'🏊', type:'verb', def:'To move through water using your body.',sentence:'Fish swim in the river.' },
+        { w:'read',    e:'📖', type:'verb', def:'To look at words and understand them.', sentence:'I read a book every night.' },
+        { w:'write',   e:'✏️', type:'verb', def:'To form letters or words on paper.',   sentence:'Please write your name here.' },
+        { w:'sing',    e:'🎵', type:'verb', def:'To make music with your voice.',        sentence:'She sings beautifully.' },
+        { w:'dance',   e:'💃', type:'verb', def:'To move your body to music.',           sentence:'We dance at the festival.' },
+        { w:'cook',    e:'🍳', type:'verb', def:'To prepare food by heating it.',        sentence:'My mother cooks every day.' },
+      ]
+    },
+  ],
+  4: [
+    { topic: 'School Life', emoji: '🏫',
+      words: [
+        { w:'homework',    e:'📝', type:'noun', def:'School work done at home.',              sentence:'I finished my homework quickly.' },
+        { w:'examination', e:'📋', type:'noun', def:'A test to check your knowledge.',        sentence:'The examination starts tomorrow.' },
+        { w:'library',     e:'📚', type:'noun', def:'A place where books are kept.',          sentence:'I borrowed a book from the library.' },
+        { w:'principal',   e:'👨‍💼',type:'noun', def:'The head teacher of a school.',           sentence:'The principal gave a speech.' },
+        { w:'subject',     e:'📐', type:'noun', def:'A topic you study at school.',           sentence:'Mathematics is my favourite subject.' },
+        { w:'certificate', e:'🏆', type:'noun', def:'A paper proving achievement.',           sentence:'She won a certificate for drawing.' },
+        { w:'punctual',    e:'⏰', type:'adj',  def:'Always on time; not late.',              sentence:'Be punctual for your classes.' },
+        { w:'curious',     e:'🔍', type:'adj',  def:'Eager to know or learn things.',         sentence:'A curious student asks many questions.' },
+      ]
+    },
+    { topic: 'Adjectives', emoji: '✨',
+      words: [
+        { w:'brave',    e:'🦁', type:'adj', def:'Having courage; not afraid.',           sentence:'The brave soldier saved his friend.' },
+        { w:'gentle',   e:'🕊️', type:'adj', def:'Kind, soft, and careful.',             sentence:'Be gentle with the baby.' },
+        { w:'clever',   e:'🧠', type:'adj', def:'Smart and quick to learn.',             sentence:'She gave a clever answer.' },
+        { w:'honest',   e:'💎', type:'adj', def:'Always telling the truth.',             sentence:'An honest person earns respect.' },
+        { w:'patient',  e:'⏳', type:'adj', def:'Able to wait calmly without complaint.',sentence:'Be patient — good things take time.' },
+        { w:'narrow',   e:'🚪', type:'adj', def:'Not wide; thin.',                       sentence:'The path was too narrow for a car.' },
+        { w:'enormous', e:'🐘', type:'adj', def:'Extremely large in size.',              sentence:'The whale is enormous.' },
+        { w:'ancient',  e:'🏛️', type:'adj', def:'Very old; from a long time ago.',      sentence:'This is an ancient temple.' },
+      ]
+    },
+    { topic: 'Opposites', emoji: '⬆️⬇️',
+      words: [
+        { w:'ancient / modern',  e:'⚡', type:'adj', def:'Ancient = very old; Modern = new and recent.',sentence:'This is an ancient fort but a modern city.' },
+        { w:'wide / narrow',     e:'↔️', type:'adj', def:'Wide = broad; Narrow = thin.',               sentence:'The highway is wide but the lane is narrow.' },
+        { w:'brave / cowardly',  e:'🦸', type:'adj', def:'Brave = courageous; Cowardly = afraid.',     sentence:'Be brave, not cowardly.' },
+        { w:'victory / defeat',  e:'🏆', type:'noun',def:'Victory = winning; Defeat = losing.',        sentence:'Victory tastes sweet after defeat.' },
+        { w:'expand / contract', e:'🔄', type:'verb', def:'Expand = grow bigger; Contract = get smaller.',sentence:'Metals expand when hot and contract when cold.' },
+      ]
+    },
+  ],
+  5: [
+    { topic: 'Environment', emoji: '🌍',
+      words: [
+        { w:'pollution',      e:'🏭', type:'noun', def:'Harmful substances in air, water, or land.',   sentence:'Pollution damages our environment.' },
+        { w:'conservation',   e:'🌿', type:'noun', def:'Protecting nature and wildlife.',              sentence:'Conservation of forests is important.' },
+        { w:'ecosystem',      e:'🌐', type:'noun', def:'All living things and their environment.',     sentence:'A pond is a tiny ecosystem.' },
+        { w:'deforestation',  e:'🪓', type:'noun', def:'Cutting down large numbers of trees.',        sentence:'Deforestation destroys animal homes.' },
+        { w:'renewable',      e:'♻️', type:'adj',  def:'Can be replaced naturally; will not run out.',sentence:'Solar energy is a renewable resource.' },
+        { w:'biodiversity',   e:'🦋', type:'noun', def:'The variety of life in a place.',             sentence:'Rainforests have rich biodiversity.' },
+        { w:'sustainable',    e:'🌱', type:'adj',  def:'Can be maintained without harming environment.',sentence:'We need sustainable farming methods.' },
+      ]
+    },
+    { topic: 'Science Words', emoji: '🔬',
+      words: [
+        { w:'hypothesis',   e:'🔬', type:'noun', def:'An educated guess in an experiment.',          sentence:'The scientist formed a hypothesis.' },
+        { w:'organism',     e:'🦠', type:'noun', def:'Any living thing — plant, animal, or germ.',   sentence:'Bacteria are tiny organisms.' },
+        { w:'gravity',      e:'🍎', type:'noun', def:'The force that pulls things to the ground.',   sentence:'Gravity keeps us on Earth.' },
+        { w:'evaporation',  e:'💧', type:'noun', def:'Water turning into vapour when heated.',       sentence:'Evaporation dries the wet clothes.' },
+        { w:'photosynthesis',e:'🌿',type:'noun', def:'How plants make food using sunlight.',         sentence:'Photosynthesis produces oxygen.' },
+        { w:'friction',     e:'⚡', type:'noun', def:'A force that slows things sliding together.',  sentence:'Friction helps our shoes grip the floor.' },
+        { w:'velocity',     e:'🚀', type:'noun', def:'Speed in a particular direction.',             sentence:'The rocket gained velocity quickly.' },
+      ]
+    },
+    { topic: 'Advanced Verbs', emoji: '🎯',
+      words: [
+        { w:'accomplish', e:'🏆', type:'verb', def:'To successfully complete something.',       sentence:'She accomplished all her goals.' },
+        { w:'persuade',   e:'🗣️', type:'verb', def:'To convince someone to do something.',     sentence:'He tried to persuade her to join.' },
+        { w:'observe',    e:'👁️', type:'verb', def:'To watch carefully.',                      sentence:'We observe stars through a telescope.' },
+        { w:'contribute', e:'🤝', type:'verb', def:'To give or add something for a purpose.',  sentence:'Everyone should contribute to cleanliness.' },
+        { w:'investigate',e:'🔍', type:'verb', def:'To examine something thoroughly.',          sentence:'The detective investigated the case.' },
+        { w:'evaluate',   e:'📊', type:'verb', def:'To judge or assess the value of something.',sentence:'We evaluate our work to improve.' },
+      ]
+    },
+  ],
+};
+
+const GRAMMAR_DATA = {
+  2: [
+    { topic: 'Nouns', emoji: '🔤', color: '#4C6EF5',
+      rule: 'A <strong>Noun</strong> is a naming word. It names a person, place, animal, or thing.',
+      examples: [
+        { word: 'teacher', type: 'Person', sentence: 'The <u>teacher</u> is kind.' },
+        { word: 'school',  type: 'Place',  sentence: 'I go to <u>school</u> every day.' },
+        { word: 'dog',     type: 'Animal', sentence: 'The <u>dog</u> barked loudly.' },
+        { word: 'book',    type: 'Thing',  sentence: 'I read a <u>book</u>.' },
+      ],
+      quiz: [
+        { q:'Which word is a noun?', opts:['beautiful','run','table','quickly'], ans:2 },
+        { q:'Find the noun: "The bird flew over the lake."', opts:['flew','over','bird','The'], ans:2 },
+        { q:'Which is a place noun?', opts:['pencil','teacher','market','jumping'], ans:2 },
+        { q:'"A happy girl is playing." The noun is:', opts:['happy','playing','is','girl'], ans:3 },
+        { q:'Which sentence uses a noun correctly?', opts:['The run fast.','She beautiful.','A cat sat.','Jump high!'], ans:2 },
+      ]
+    },
+    { topic: 'Articles', emoji: '📌', color: '#F76707',
+      rule: '<strong>Articles</strong> are: <em>a</em>, <em>an</em>, <em>the</em>.<br>Use <strong>a</strong> before a consonant sound. Use <strong>an</strong> before a vowel sound. Use <strong>the</strong> for specific things.',
+      examples: [
+        { word: 'a cat',     type: 'a + consonant', sentence: 'I saw <u>a</u> cat in the garden.' },
+        { word: 'an apple',  type: 'an + vowel',    sentence: 'She ate <u>an</u> apple.' },
+        { word: 'the sun',   type: 'specific',      sentence: '<u>The</u> sun rises in the east.' },
+        { word: 'an umbrella',type:'an + vowel',    sentence: 'Take <u>an</u> umbrella; it might rain.' },
+      ],
+      quiz: [
+        { q:'Fill in: "I have ___ egg."', opts:['a','an','the','some'], ans:1 },
+        { q:'Fill in: "___ Taj Mahal is in India."', opts:['A','An','The','—'], ans:2 },
+        { q:'Fill in: "She is ___ honest girl."', opts:['a','an','the','no'], ans:1 },
+        { q:'Fill in: "Give me ___ orange."', opts:['a','the','an','—'], ans:2 },
+        { q:'Fill in: "I saw ___ elephant at the zoo."', opts:['a','an','the','some'], ans:1 },
+      ]
+    },
+    { topic: 'Simple Present', emoji: '⏰', color: '#37B24D',
+      rule: 'The <strong>Simple Present Tense</strong> is used for habits, facts, and routines.<br>Add <strong>-s</strong> or <strong>-es</strong> for He/She/It.',
+      examples: [
+        { word: 'I play',     type: 'I/We/You/They', sentence: 'I <u>play</u> cricket every Sunday.' },
+        { word: 'She plays',  type: 'He/She/It (+s)', sentence: 'She <u>plays</u> the piano nicely.' },
+        { word: 'He watches', type: 'He/She/It (+es)',sentence: 'He <u>watches</u> cartoons.' },
+        { word: 'Birds fly',  type: 'fact',           sentence: 'Birds <u>fly</u> south in winter.' },
+      ],
+      quiz: [
+        { q:'Choose the correct form: "He ___ to school daily."', opts:['go','goes','going','went'], ans:1 },
+        { q:'"They ___ football every evening."', opts:['plays','play','played','playing'], ans:1 },
+        { q:'"She ___ her teeth twice a day."', opts:['brush','brushes','brushed','brushing'], ans:1 },
+        { q:'Which sentence is in simple present?', opts:['He ran fast.','She is singing.','Birds fly south.','They had lunch.'], ans:2 },
+        { q:'"The sun ___ in the east." (rise)', opts:['rise','rises','rose','rising'], ans:1 },
+      ]
+    },
+  ],
+  3: [
+    { topic: 'Pronouns', emoji: '👤', color: '#7950F2',
+      rule: 'A <strong>Pronoun</strong> replaces a noun to avoid repetition.<br><em>I, you, he, she, it, we, they, me, him, her, us, them</em>',
+      examples: [
+        { word: 'He',  type: 'Subject pronoun', sentence: '<u>He</u> is my brother. (instead of "Ravi is my brother")' },
+        { word: 'She', type: 'Subject pronoun', sentence: '<u>She</u> sings well.' },
+        { word: 'They',type: 'Subject pronoun', sentence: '<u>They</u> went to the park.' },
+        { word: 'Us',  type: 'Object pronoun',  sentence: 'The teacher helped <u>us</u>.' },
+      ],
+      quiz: [
+        { q:'Replace the noun: "Riya is a good singer. ___ practices daily."', opts:['He','She','It','They'], ans:1 },
+        { q:'Which is a pronoun?', opts:['table','slowly','she','green'], ans:2 },
+        { q:'"The boys went to school. ___ were early."', opts:['He','She','They','We'], ans:2 },
+        { q:'Object pronoun in: "He helped ___."', opts:['we','they','me','I'], ans:2 },
+        { q:'"My dog is friendly. ___ likes everyone."', opts:['He','She','It','They'], ans:2 },
+      ]
+    },
+    { topic: 'Prepositions', emoji: '📍', color: '#E64980',
+      rule: 'A <strong>Preposition</strong> shows the relationship between a noun and other words — position, direction, or time.<br><em>in, on, at, under, over, behind, between, near</em>',
+      examples: [
+        { word: 'on',      type: 'position', sentence: 'The book is <u>on</u> the table.' },
+        { word: 'in',      type: 'position', sentence: 'The cat is <u>in</u> the box.' },
+        { word: 'under',   type: 'position', sentence: 'The ball is <u>under</u> the chair.' },
+        { word: 'between', type: 'position', sentence: 'She sat <u>between</u> two friends.' },
+      ],
+      quiz: [
+        { q:'"The cat is ___ the table." (below the table)', opts:['on','in','under','over'], ans:2 },
+        { q:'"The picture hangs ___ the wall."', opts:['under','on','between','behind'], ans:1 },
+        { q:'Which is a preposition?', opts:['beautiful','quickly','under','jumped'], ans:2 },
+        { q:'"She hid ___ the curtain."', opts:['in front of','behind','over','beside'], ans:1 },
+        { q:'"The school is ___ the hospital and the park."', opts:['near','between','behind','over'], ans:1 },
+      ]
+    },
+    { topic: 'Simple Past', emoji: '🕰️', color: '#0CA678',
+      rule: 'The <strong>Simple Past Tense</strong> describes actions completed in the past.<br>Regular verbs: add <strong>-ed</strong>. Irregular verbs change form.',
+      examples: [
+        { word: 'walked',  type: 'regular (-ed)',  sentence: 'I <u>walked</u> to school yesterday.' },
+        { word: 'played',  type: 'regular (-ed)',  sentence: 'They <u>played</u> cricket last Sunday.' },
+        { word: 'went',    type: 'irregular (go)', sentence: 'She <u>went</u> to the market.' },
+        { word: 'ate',     type: 'irregular (eat)',sentence: 'He <u>ate</u> a mango.' },
+      ],
+      quiz: [
+        { q:'"Yesterday, she ___ (go) to the park."', opts:['go','goes','went','going'], ans:2 },
+        { q:'Past form of "write":', opts:['writes','writing','writed','wrote'], ans:3 },
+        { q:'"They ___ football last evening." (play)', opts:['play','plays','played','playing'], ans:2 },
+        { q:'Which sentence is in past tense?', opts:['She runs fast.','He is eating.','We went home.','They will come.'], ans:2 },
+        { q:'Past form of "see":', opts:['seed','seen','sawed','saw'], ans:3 },
+      ]
+    },
+  ],
+  4: [
+    { topic: 'Adjectives', emoji: '✨', color: '#F59F00',
+      rule: 'An <strong>Adjective</strong> describes or gives more information about a noun.<br>Degrees: <em>tall → taller → tallest</em> (positive, comparative, superlative)',
+      examples: [
+        { word: 'tall',    type: 'positive',     sentence: 'Ravi is a <u>tall</u> boy.' },
+        { word: 'taller',  type: 'comparative',  sentence: 'Ravi is <u>taller</u> than Sam.' },
+        { word: 'tallest', type: 'superlative',  sentence: 'Ravi is the <u>tallest</u> in class.' },
+        { word: 'beautiful',type:'quality',      sentence: 'She wore a <u>beautiful</u> dress.' },
+      ],
+      quiz: [
+        { q:'Comparative form of "big":', opts:['biggest','bigest','bigger','more big'], ans:2 },
+        { q:'Which is an adjective?', opts:['run','quickly','happy','they'], ans:2 },
+        { q:'Superlative of "good":', opts:['gooder','better','more good','best'], ans:3 },
+        { q:'"She is ___ (smart) than her sister." (comparative)', opts:['smart','smartest','smarter','more smart'], ans:2 },
+        { q:'Find the adjective: "The huge elephant lifted the log."', opts:['lifted','elephant','huge','log'], ans:2 },
+      ]
+    },
+    { topic: 'Adverbs', emoji: '🚀', color: '#4C6EF5',
+      rule: 'An <strong>Adverb</strong> modifies a verb, adjective, or another adverb. It tells <em>how, when, where,</em> or <em>how much</em>.<br>Many adverbs end in <strong>-ly</strong>.',
+      examples: [
+        { word: 'quickly',  type: 'how (manner)',  sentence: 'She ran <u>quickly</u>.' },
+        { word: 'yesterday',type: 'when (time)',   sentence: 'I saw him <u>yesterday</u>.' },
+        { word: 'here',     type: 'where (place)', sentence: 'Come and sit <u>here</u>.' },
+        { word: 'very',     type: 'degree',        sentence: 'The food is <u>very</u> hot.' },
+      ],
+      quiz: [
+        { q:'Adverb form of "quick":', opts:['quicker','quicken','quickly','quickful'], ans:2 },
+        { q:'Find the adverb: "She sings beautifully."', opts:['She','sings','beautifully','—'], ans:2 },
+        { q:'Which word is an adverb of place?', opts:['quickly','soon','there','happily'], ans:2 },
+        { q:'"He speaks very ___ (slow)." (adverb)', opts:['slow','slower','slowly','slowest'], ans:2 },
+        { q:'Adverb of time in: "She will come tomorrow."', opts:['She','will come','tomorrow','—'], ans:2 },
+      ]
+    },
+    { topic: 'Conjunctions', emoji: '🔗', color: '#37B24D',
+      rule: 'A <strong>Conjunction</strong> joins words, phrases, or sentences.<br><em>and, but, or, because, so, although, if, when, while</em>',
+      examples: [
+        { word: 'and',     type: 'addition', sentence: 'Ram <u>and</u> Sita are friends.' },
+        { word: 'but',     type: 'contrast', sentence: 'I wanted to go <u>but</u> it rained.' },
+        { word: 'because', type: 'reason',   sentence: 'She cried <u>because</u> she was hurt.' },
+        { word: 'or',      type: 'choice',   sentence: 'Do you want tea <u>or</u> coffee?' },
+      ],
+      quiz: [
+        { q:'"She is tired ___ she will finish the work."', opts:['and','but','because','or'], ans:1 },
+        { q:'Which is a conjunction?', opts:['beautiful','table','and','quickly'], ans:2 },
+        { q:'"I like mangoes ___ not oranges."', opts:['and','but','because','so'], ans:1 },
+        { q:'"She stayed home ___ she was sick."', opts:['but','or','because','and'], ans:2 },
+        { q:'Join: "Work hard. You will succeed."', opts:['Work hard but you will succeed.','Work hard so you will succeed.','Work hard because you will succeed.','Work hard or you will succeed.'], ans:1 },
+      ]
+    },
+  ],
+  5: [
+    { topic: 'Tenses Overview', emoji: '📅', color: '#7950F2',
+      rule: '<strong>Tenses</strong> show when an action happens.<br><em>Simple Present: I eat. | Simple Past: I ate. | Simple Future: I will eat.</em><br>Continuous: happening at a specific time.<br>Perfect: completed by a specific time.',
+      examples: [
+        { word: 'Simple Present',   type: 'habit/fact',  sentence: 'She <u>reads</u> every morning.' },
+        { word: 'Present Continuous',type:'happening now',sentence: 'She <u>is reading</u> right now.' },
+        { word: 'Simple Past',       type:'completed',    sentence: 'She <u>read</u> a book yesterday.' },
+        { word: 'Simple Future',     type:'will happen',  sentence: 'She <u>will read</u> tomorrow.' },
+      ],
+      quiz: [
+        { q:'"He ___ (watch) TV when I called him."', opts:['watched','was watching','watches','has watched'], ans:1 },
+        { q:'"She ___ (finish) the project by Friday."', opts:['finishes','will finish','finished','had finished'], ans:1 },
+        { q:'Which is Present Perfect?', opts:['She runs.','She ran.','She has run.','She was running.'], ans:2 },
+        { q:'"We ___ (live) here for five years." (Present Perfect)', opts:['lived','live','will live','have lived'], ans:3 },
+        { q:'Future Continuous: "At 8 am tomorrow, she ___."', opts:['will sleep','is sleeping','was sleeping','will be sleeping'], ans:3 },
+      ]
+    },
+    { topic: 'Active & Passive', emoji: '🔄', color: '#E64980',
+      rule: '<strong>Active Voice:</strong> the subject does the action.<br><strong>Passive Voice:</strong> the subject receives the action.<br>Active: <em>The dog bit the boy.</em><br>Passive: <em>The boy was bitten by the dog.</em>',
+      examples: [
+        { word: 'Active',  type: 'Subject does action',     sentence: 'The chef <u>cooked</u> the meal.' },
+        { word: 'Passive', type: 'Subject receives action', sentence: 'The meal <u>was cooked</u> by the chef.' },
+        { word: 'Active',  type: 'Subject does action',     sentence: 'She <u>wrote</u> the letter.' },
+        { word: 'Passive', type: 'Subject receives action', sentence: 'The letter <u>was written</u> by her.' },
+      ],
+      quiz: [
+        { q:'Which sentence is in Passive Voice?', opts:['The boy kicked the ball.','The ball was kicked by the boy.','He eats rice.','She sings a song.'], ans:1 },
+        { q:'Change to passive: "The teacher corrected the papers."', opts:['The papers corrected the teacher.','The papers were corrected by the teacher.','The teacher was corrected.','Papers correct teachers.'], ans:1 },
+        { q:'"A new bridge ___ (build) last year." (passive)', opts:['built','was built','builds','has built'], ans:1 },
+        { q:'Active Voice: "The artist painted the mural." Agent is:', opts:['the mural','painted','the artist','by'], ans:2 },
+        { q:'Passive of "They play cricket."', opts:['Cricket is played by them.','Cricket played them.','They are played cricket.','Cricket plays them.'], ans:0 },
+      ]
+    },
+    { topic: 'Clauses', emoji: '🧩', color: '#0CA678',
+      rule: 'A <strong>Main Clause</strong> can stand alone as a sentence.<br>A <strong>Subordinate Clause</strong> depends on the main clause.<br><em>"Although it rained, we played outside."</em> — main: "we played outside"',
+      examples: [
+        { word: 'Main Clause',        type: 'independent', sentence: '<u>She studied hard</u> so that she passed.' },
+        { word: 'Subordinate Clause', type: 'dependent',   sentence: 'She won the race <u>although she was tired</u>.' },
+        { word: 'Relative Clause',    type: 'describes noun',sentence: 'The book <u>that I borrowed</u> is interesting.' },
+        { word: 'Noun Clause',        type: 'acts as noun', sentence: '<u>What he said</u> surprised everyone.' },
+      ],
+      quiz: [
+        { q:'Identify the subordinate clause: "I left early because I was tired."', opts:['I left early','because I was tired','I left','early because'], ans:1 },
+        { q:'Which is a main clause?', opts:['although it was raining','when she arrived','she cooked dinner','if he comes'], ans:2 },
+        { q:'Conjunction used to introduce a concession:', opts:['because','so','although','and'], ans:2 },
+        { q:'"The man who called yesterday is my uncle." The relative clause is:', opts:['The man','is my uncle','who called yesterday','my uncle'], ans:2 },
+        { q:'A clause that cannot stand alone is called:', opts:['Main clause','Principal clause','Independent clause','Subordinate clause'], ans:3 },
+      ]
+    },
+  ],
+};
+
+// Fill-blanks data per class
+const FILL_BLANKS_DATA = {
+  2: [
+    { sentence:'The ___ (animal) sat on the mat.', answer:'cat', bank:['cat','dog','mat','sat'] },
+    { sentence:'I eat ___ (fruit) every morning.', answer:'apple', bank:['apple','mango','chair','table'] },
+    { sentence:'The sky is ___ (color).', answer:'blue', bank:['blue','red','tall','fast'] },
+    { sentence:'She has two ___ (body part).', answer:'eyes', bank:['eyes','ears','jump','run'] },
+    { sentence:'___ (article) elephant is very big.', answer:'An', bank:['An','A','The','Some'] },
+    { sentence:'He ___ (verb) to school daily.', answer:'goes', bank:['goes','go','run','flying'] },
+  ],
+  3: [
+    { sentence:'___ (pronoun) loves to sing songs.', answer:'She', bank:['She','He','We','They'] },
+    { sentence:'The book is ___ the table.', answer:'on', bank:['on','in','under','behind'] },
+    { sentence:'Yesterday, we ___ (play) cricket.', answer:'played', bank:['played','plays','play','playing'] },
+    { sentence:'Dark clouds mean it will ___.', answer:'rain', bank:['rain','snow','shine','blow'] },
+    { sentence:'___ (pronoun) went to the market early.', answer:'They', bank:['They','It','Me','Him'] },
+    { sentence:'The cat hid ___ the curtain.', answer:'behind', bank:['behind','on','at','over'] },
+  ],
+  4: [
+    { sentence:'She ran ___ (adverb of quickly).', answer:'quickly', bank:['quickly','beautiful','slow','run'] },
+    { sentence:'He is ___ (adj) than his brother.', answer:'taller', bank:['taller','tall','tallest','more tall'] },
+    { sentence:'I was tired ___ I finished the work.', answer:'but', bank:['but','because','and','or'] },
+    { sentence:'The flower ___ (past of bloom) in spring.', answer:'bloomed', bank:['bloomed','blooms','bloom','blooming'] },
+    { sentence:'Find the adverb: She sings ___ (manner).', answer:'softly', bank:['softly','soft','softer','softest'] },
+    { sentence:'She stayed home ___ she was unwell.', answer:'because', bank:['because','so','but','or'] },
+  ],
+  5: [
+    { sentence:'By next year, she ___ (graduate) from school.', answer:'will have graduated', bank:['will have graduated','has graduated','graduated','is graduating'] },
+    { sentence:'The book ___ (write) by a famous author.', answer:'was written', bank:['was written','wrote','writes','writing'] },
+    { sentence:'___ it was cold, she went for a walk.', answer:'Although', bank:['Although','Because','So','And'] },
+    { sentence:'She ___ (study) for three hours when the light went out.', answer:'had been studying', bank:['had been studying','studied','studies','was studying'] },
+    { sentence:'The project ___ (complete) before Friday.', answer:'must be completed', bank:['must be completed','complete','completed','completes'] },
+    { sentence:'The clause "who arrived late" is a ___ clause.', answer:'relative', bank:['relative','main','simple','active'] },
+  ],
+};
+
+// ════════════════════════════════════════════
+//  STATE
+// ════════════════════════════════════════════
+
+let currentClass = 2;
+let totalScore = parseInt(localStorage.getItem('engScore') || '0');
+let currentVocabTopic = null;
+let currentWordIndex = 0;
+let currentGrammarTopic = null;
+let quizData = [];
+let quizIndex = 0;
+let quizCorrect = 0;
+let quizSource = null; // 'vocab' | 'grammar'
+let fbData = [];
+let fbIndex = 0;
+let fbCorrect = 0;
+let matchSelected = null;
+let matchSide = null;
+let matchScore = 0;
+let scrambleWord = null;
+let scrambleScore = 0;
+
+// ════════════════════════════════════════════
+//  UTILS
+// ════════════════════════════════════════════
+
+function addScore(pts) {
+  totalScore += pts;
+  localStorage.setItem('engScore', totalScore);
+  document.getElementById('totalScore').textContent = totalScore;
+}
+
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast ${type}`;
+  void t.offsetWidth;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ════════════════════════════════════════════
+//  NAVIGATION
+// ════════════════════════════════════════════
+
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('active');
+  document.querySelectorAll('.nav-tab')[['home','vocab','grammar','quiz','games'].indexOf(name)].classList.add('active');
+
+  if (name === 'home') renderHome();
+  if (name === 'vocab') renderVocabTopics();
+  if (name === 'grammar') renderGrammarTopics();
+  if (name === 'quiz') renderQuizHome();
+}
+
+function setClass(cls) {
+  currentClass = cls;
+  document.querySelectorAll('.class-btn').forEach((b, i) => {
+    b.classList.toggle('active', i + 2 === cls);
+  });
+  document.body.className = `class-${cls}`;
+  // refresh current section
+  const active = document.querySelector('.section.active');
+  if (active) {
+    const id = active.id.replace('section-', '');
+    showSection(id);
+  }
+}
+
+// ════════════════════════════════════════════
+//  HOME
+// ════════════════════════════════════════════
+
+function renderHome() {
+  renderWOD();
+  renderStreakDots();
+  renderHomeTopics();
+  renderDailyTip();
+}
+
+function renderWOD() {
+  const allWords = VOCAB_DATA[currentClass].flatMap(t => t.words);
+  const day = Math.floor(Date.now() / 86400000) % allWords.length;
+  const wod = allWords[day];
+  document.getElementById('wod-banner').innerHTML = `
+    <div class="wod-emoji">${wod.e}</div>
+    <div class="wod-content">
+      <div class="wod-label">⭐ Word of the Day — Class ${currentClass}</div>
+      <div class="wod-word">${wod.w.toUpperCase()}</div>
+      <div class="wod-def">${wod.def}<br><em>"${wod.sentence}"</em></div>
+    </div>`;
+}
+
+function renderStreakDots() {
+  const streak = parseInt(localStorage.getItem('streak') || '3');
+  let html = '';
+  for (let i = 1; i <= 7; i++) {
+    html += `<div class="streak-dot ${i <= streak ? 'done' : ''}">${i}</div>`;
+  }
+  document.getElementById('streakDots').innerHTML = html;
+}
+
+function renderHomeTopics() {
+  const topics = [
+    { label:'Vocabulary',  emoji:'📖', section:'vocab' },
+    { label:'Grammar',     emoji:'✏️', section:'grammar' },
+    { label:'Take a Quiz', emoji:'🎯', section:'quiz' },
+    { label:'Play Games',  emoji:'🎮', section:'games' },
+  ];
+  document.getElementById('homeTopics').innerHTML = topics.map(t =>
+    `<div class="topic-card" onclick="showSection('${t.section}')">
+       <div class="emoji">${t.emoji}</div>
+       <div class="label">${t.label}</div>
+     </div>`
+  ).join('');
+}
+
+function renderDailyTip() {
+  const tips = {
+    2: [
+      '📌 <strong>Tip:</strong> Reading aloud helps you remember new words better!',
+      '📌 <strong>Tip:</strong> Use "a" before consonant sounds (a cat) and "an" before vowel sounds (an apple).',
+      '📌 <strong>Tip:</strong> A noun names a person, place, animal, or thing. Look around — what nouns can you find?',
+    ],
+    3: [
+      '📌 <strong>Tip:</strong> Pronouns like he, she, they help avoid repeating names. Try using them in your writing!',
+      '📌 <strong>Tip:</strong> Prepositions tell us WHERE things are — in, on, under, behind.',
+      '📌 <strong>Tip:</strong> To make simple past, most verbs just need -ed: walk → walked, play → played.',
+    ],
+    4: [
+      '📌 <strong>Tip:</strong> Adjectives make writing more interesting. Instead of "a dog", say "a friendly dog"!',
+      '📌 <strong>Tip:</strong> Many adverbs end in -ly: quick → quickly, soft → softly.',
+      '📌 <strong>Tip:</strong> Conjunctions "and", "but", "because" help you join ideas into longer sentences.',
+    ],
+    5: [
+      '📌 <strong>Tip:</strong> In passive voice, the focus is on what happened, not who did it.',
+      '📌 <strong>Tip:</strong> A subordinate clause starts with words like "although", "because", "when", "if".',
+      '📌 <strong>Tip:</strong> The present perfect (have + past participle) connects past action to the present.',
+    ],
+  };
+  const dayTips = tips[currentClass];
+  const tip = dayTips[Math.floor(Date.now() / 86400000) % dayTips.length];
+  document.getElementById('dailyTip').innerHTML = tip;
+}
+
+// ════════════════════════════════════════════
+//  VOCABULARY
+// ════════════════════════════════════════════
+
+function renderVocabTopics() {
+  closeVocabViewer();
+  closeVocabList();
+  const topics = VOCAB_DATA[currentClass];
+  document.getElementById('vocabTopics').innerHTML = topics.map((t, i) =>
+    `<div class="topic-card" onclick="openVocabTopic(${i})">
+       <div class="emoji">${t.emoji}</div>
+       <div class="label">${t.topic}</div>
+     </div>`
+  ).join('');
+}
+
+function openVocabTopic(idx) {
+  currentVocabTopic = idx;
+  currentWordIndex = 0;
+  document.getElementById('vocabTopics').style.display = 'none';
+  document.getElementById('vocabViewer').style.display = 'block';
+  document.getElementById('vocabTopicTitle').textContent =
+    VOCAB_DATA[currentClass][idx].emoji + ' ' + VOCAB_DATA[currentClass][idx].topic;
+  renderVocabWord();
+}
+
+function closeVocabViewer() {
+  document.getElementById('vocabTopics').style.display = '';
+  document.getElementById('vocabViewer').style.display = 'none';
+}
+
+function renderVocabWord() {
+  const words = VOCAB_DATA[currentClass][currentVocabTopic].words;
+  const w = words[currentWordIndex];
+  document.getElementById('wordCounter').textContent = `${currentWordIndex + 1} / ${words.length}`;
+  const tagClass = { noun:'tag-noun', verb:'tag-verb', adj:'tag-adj', adv:'tag-adv' }[w.type] || 'tag-noun';
+  document.getElementById('vocabWordDisplay').innerHTML = `
+    <div class="word-emoji">${w.e}</div>
+    <div class="word-text">${w.w}</div>
+    <div class="word-type"><span class="tag ${tagClass}">${w.type}</span></div>
+    <div class="word-meaning">${w.def}</div>
+    <div class="word-sentence">📖 "${w.sentence}"</div>`;
+  document.getElementById('vocabWordDisplay').classList.remove('pop');
+  void document.getElementById('vocabWordDisplay').offsetWidth;
+  document.getElementById('vocabWordDisplay').classList.add('pop');
+}
+
+function nextWord() {
+  const words = VOCAB_DATA[currentClass][currentVocabTopic].words;
+  currentWordIndex = (currentWordIndex + 1) % words.length;
+  renderVocabWord();
+}
+
+function prevWord() {
+  const words = VOCAB_DATA[currentClass][currentVocabTopic].words;
+  currentWordIndex = (currentWordIndex - 1 + words.length) % words.length;
+  renderVocabWord();
+}
+
+function openVocabList() {
+  document.getElementById('vocabTopics').style.display = 'none';
+  document.getElementById('vocabViewer').style.display = 'none';
+  document.getElementById('vocabListView').style.display = 'block';
+  renderWordList('');
+}
+
+function closeVocabList() {
+  document.getElementById('vocabListView').style.display = 'none';
+  document.getElementById('vocabTopics').style.display = '';
+}
+
+function renderWordList(filter) {
+  const allWords = VOCAB_DATA[currentClass].flatMap(t =>
+    t.words.map(w => ({ ...w, topic: t.topic }))
+  );
+  const filtered = filter ? allWords.filter(w =>
+    w.w.toLowerCase().includes(filter.toLowerCase()) ||
+    w.def.toLowerCase().includes(filter.toLowerCase())
+  ) : allWords;
+
+  document.getElementById('wordListContainer').innerHTML = filtered.length
+    ? filtered.map(w => `
+        <div class="word-list-item">
+          <div class="wli-emoji">${w.e}</div>
+          <div>
+            <div class="wli-word">${w.w} <span class="tag tag-${w.type}">${w.type}</span></div>
+            <div class="wli-def">${w.def}</div>
+          </div>
+        </div>`).join('')
+    : '<div class="loading">No words found.</div>';
+}
+
+function filterWordList(val) { renderWordList(val); }
+
+// ════════════════════════════════════════════
+//  GRAMMAR
+// ════════════════════════════════════════════
+
+function renderGrammarTopics() {
+  closeGrammarLesson();
+  const topics = GRAMMAR_DATA[currentClass];
+  document.getElementById('grammarTopics').innerHTML = topics.map((t, i) =>
+    `<div class="topic-card" onclick="openGrammarTopic(${i})" style="border-color: transparent;" onmouseover="this.style.borderColor='${t.color}'" onmouseout="this.style.borderColor='transparent'">
+       <div class="emoji">${t.emoji}</div>
+       <div class="label">${t.topic}</div>
+     </div>`
+  ).join('');
+  document.getElementById('grammarLesson').style.display = 'none';
+}
+
+function openGrammarTopic(idx) {
+  currentGrammarTopic = idx;
+  const t = GRAMMAR_DATA[currentClass][idx];
+  document.getElementById('grammarTopics').style.display = 'none';
+  document.getElementById('grammarLesson').style.display = 'block';
+  document.getElementById('grammarLessonTitle').textContent = t.emoji + ' ' + t.topic;
+
+  document.getElementById('grammarRuleBox').innerHTML = `
+    <div class="rule-title">📌 Rule</div>
+    <div class="rule-text">${t.rule}</div>`;
+
+  document.getElementById('grammarExamples').innerHTML = `
+    <div class="card-title">📝 Examples</div>
+    ${t.examples.map(ex => `
+      <div style="margin-bottom:14px;padding:12px;background:#F8F9FA;border-radius:10px;border-left:4px solid ${t.color};">
+        <div style="font-weight:800;color:${t.color};">${ex.word} <span style="font-weight:400;font-size:0.82rem;color:var(--muted);">(${ex.type})</span></div>
+        <div style="margin-top:4px;color:#495057;">${ex.sentence}</div>
+      </div>`).join('')}`;
+}
+
+function closeGrammarLesson() {
+  document.getElementById('grammarTopics').style.display = '';
+  if (document.getElementById('grammarLesson'))
+    document.getElementById('grammarLesson').style.display = 'none';
+}
+
+// ════════════════════════════════════════════
+//  QUIZ ENGINE
+// ════════════════════════════════════════════
+
+function renderQuizHome() {
+  document.getElementById('quizHome').style.display = 'block';
+  document.getElementById('quizActive').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'none';
+
+  const topics = [
+    ...VOCAB_DATA[currentClass].map((t, i) => ({ label: t.topic, emoji: t.emoji, type:'vocab', idx:i })),
+    ...GRAMMAR_DATA[currentClass].map((t, i) => ({ label: t.topic, emoji: t.emoji, type:'grammar', idx:i })),
+    { label: 'Mixed Quiz', emoji:'🎲', type:'mixed', idx:-1 },
+  ];
+
+  document.getElementById('quizTopicGrid').innerHTML = topics.map((t, i) =>
+    `<div class="topic-card" onclick="startTopicQuiz('${t.type}', ${t.idx})">
+       <div class="emoji">${t.emoji}</div>
+       <div class="label">${t.label}</div>
+     </div>`
+  ).join('');
+}
+
+function startTopicQuiz(type, idx) {
+  quizSource = type;
+  if (type === 'vocab') {
+    const words = VOCAB_DATA[currentClass][idx].words;
+    quizData = buildVocabQuiz(words);
+    document.getElementById('quizTitle').textContent =
+      VOCAB_DATA[currentClass][idx].emoji + ' ' + VOCAB_DATA[currentClass][idx].topic;
+  } else if (type === 'grammar') {
+    quizData = GRAMMAR_DATA[currentClass][idx].quiz.map(q => ({ ...q }));
+    document.getElementById('quizTitle').textContent =
+      GRAMMAR_DATA[currentClass][idx].emoji + ' ' + GRAMMAR_DATA[currentClass][idx].topic;
+  } else {
+    // mixed
+    const vWords = VOCAB_DATA[currentClass].flatMap(t => t.words);
+    const vQuiz = buildVocabQuiz(shuffle(vWords).slice(0, 4));
+    const gQuiz = GRAMMAR_DATA[currentClass].flatMap(t => t.quiz);
+    quizData = shuffle([...vQuiz, ...shuffle(gQuiz).slice(0, 4)]);
+    document.getElementById('quizTitle').textContent = '🎲 Mixed Quiz';
+  }
+  quizData = shuffle(quizData).slice(0, 8);
+  quizIndex = 0;
+  quizCorrect = 0;
+  document.getElementById('quizHome').style.display = 'none';
+  document.getElementById('quizActive').style.display = 'block';
+  document.getElementById('quizResult').style.display = 'none';
+  renderQuizQuestion();
+}
+
+function buildVocabQuiz(words) {
+  const allDefs = VOCAB_DATA[currentClass].flatMap(t => t.words.map(w => w.def));
+  return words.map(w => {
+    const wrongDefs = shuffle(allDefs.filter(d => d !== w.def)).slice(0, 3);
+    const opts = shuffle([w.def, ...wrongDefs]);
+    return { q: `What does "<strong>${w.w}</strong>" mean? ${w.e}`, opts, ans: opts.indexOf(w.def) };
+  });
+}
+
+function renderQuizQuestion() {
+  if (quizIndex >= quizData.length) { showQuizResult(); return; }
+  const q = quizData[quizIndex];
+  const pct = (quizIndex / quizData.length) * 100;
+  document.getElementById('quizProgress').style.width = pct + '%';
+  document.getElementById('quizScoreText').textContent = `${quizCorrect}/${quizIndex}`;
+  document.getElementById('quizQuestionNum').textContent = `Question ${quizIndex + 1} of ${quizData.length}`;
+  document.getElementById('quizQuestion').innerHTML = q.q;
+  document.getElementById('quizFeedback').style.display = 'none';
+  document.getElementById('quizNextBtn').style.display = 'none';
+  document.getElementById('quizOptions').innerHTML = q.opts.map((opt, i) =>
+    `<button class="quiz-option" onclick="answerQuiz(${i})">${opt}</button>`
+  ).join('');
+}
+
+function answerQuiz(chosen) {
+  const q = quizData[quizIndex];
+  const btns = document.querySelectorAll('.quiz-option');
+  btns.forEach(b => b.setAttribute('disabled', true));
+  const fb = document.getElementById('quizFeedback');
+  fb.style.display = 'block';
+
+  if (chosen === q.ans) {
+    btns[chosen].classList.add('correct');
+    fb.style.background = '#D3F9D8'; fb.style.color = '#2B8A3E';
+    fb.textContent = '✅ Correct! Well done!';
+    quizCorrect++;
+    addScore(10);
+    showToast('✅ Correct! +10 pts', 'success');
+  } else {
+    btns[chosen].classList.add('wrong');
+    btns[q.ans].classList.add('correct');
+    fb.style.background = '#FFE3E3'; fb.style.color = '#C92A2A';
+    fb.innerHTML = `❌ Oops! The correct answer was: <strong>${q.opts[q.ans]}</strong>`;
+    showToast('❌ Not quite! Try again', 'error');
+  }
+  document.getElementById('quizNextBtn').style.display = 'block';
+  quizIndex++;
+}
+
+function nextQuizQuestion() { renderQuizQuestion(); }
+
+function showQuizResult() {
+  document.getElementById('quizActive').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'block';
+  document.getElementById('quizProgress').style.width = '100%';
+  document.getElementById('quizScoreText').textContent = `${quizCorrect}/${quizData.length}`;
+
+  const pct = quizCorrect / quizData.length;
+  let emoji, title, stars;
+  if (pct === 1)      { emoji='🏆'; title='Perfect Score!';    stars='⭐⭐⭐'; }
+  else if (pct >= 0.7){ emoji='😊'; title='Great Job!';        stars='⭐⭐'; }
+  else if (pct >= 0.4){ emoji='🙂'; title='Good Effort!';      stars='⭐'; }
+  else                { emoji='💪'; title='Keep Practising!';  stars=''; }
+
+  document.getElementById('resultEmoji').textContent = emoji;
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultStars').textContent = stars;
+  document.getElementById('resultScore').textContent =
+    `You got ${quizCorrect} out of ${quizData.length} correct!`;
+}
+
+function retryQuiz() {
+  quizIndex = 0; quizCorrect = 0;
+  quizData = shuffle(quizData);
+  document.getElementById('quizResult').style.display = 'none';
+  document.getElementById('quizActive').style.display = 'block';
+  renderQuizQuestion();
+}
+
+function exitQuiz() { showSection('quiz'); }
+
+function startVocabQuiz() {
+  showSection('quiz');
+  startTopicQuiz('vocab', currentVocabTopic);
+}
+
+function startGrammarQuiz() {
+  showSection('quiz');
+  startTopicQuiz('grammar', currentGrammarTopic);
+}
+
+// ════════════════════════════════════════════
+//  FILL BLANKS
+// ════════════════════════════════════════════
+
+function startFillBlanks() {
+  launchGame('fillblanks');
+}
+
+function launchFillBlanks() {
+  fbData = shuffle([...FILL_BLANKS_DATA[currentClass]]);
+  fbIndex = 0; fbCorrect = 0;
+  renderFillBlank();
+}
+
+function renderFillBlank() {
+  if (fbIndex >= fbData.length) {
+    showToast(`Fill Blanks done! ${fbCorrect}/${fbData.length}`, 'info');
+    document.getElementById('fbFeedback').style.display = 'none';
+    document.getElementById('fbNextBtn').style.display = 'none';
+    document.getElementById('fbQuestion').innerHTML =
+      `<div class="result-screen" style="padding:20px;">
+        <div style="font-size:3rem;">${fbCorrect === fbData.length ? '🏆' : '😊'}</div>
+        <div style="font-size:1.4rem;font-weight:900;margin:12px 0;">Completed!</div>
+        <div style="color:var(--muted);">${fbCorrect}/${fbData.length} correct</div>
+        <button class="btn btn-primary" style="margin-top:16px;" onclick="launchFillBlanks()">▶ Play Again</button>
+      </div>`;
+    document.getElementById('fbWordBank').innerHTML = '';
+    return;
+  }
+
+  const q = fbData[fbIndex];
+  const pct = (fbIndex / fbData.length) * 100;
+  document.getElementById('fbProgress').style.width = pct + '%';
+  document.getElementById('fbScoreText').textContent = `${fbCorrect}/${fbIndex}`;
+  document.getElementById('fbFeedback').style.display = 'none';
+  document.getElementById('fbNextBtn').style.display = 'none';
+
+  const sentHtml = q.sentence.replace('___', `<input id="fbBlank" class="blank-input" type="text" placeholder="?" />`);
+  document.getElementById('fbQuestion').innerHTML = sentHtml;
+
+  const bankHtml = q.bank.map(w =>
+    `<div class="word-chip" onclick="fillBlankWord(this, '${w}')">${w}</div>`
+  ).join('');
+  document.getElementById('fbWordBank').innerHTML = bankHtml;
+}
+
+function fillBlankWord(chip, word) {
+  if (chip.classList.contains('used')) return;
+  document.querySelectorAll('.word-chip').forEach(c => c.classList.remove('used'));
+  chip.classList.add('used');
+  const inp = document.getElementById('fbBlank');
+  if (inp) inp.value = word;
+  checkFillBlank();
+}
+
+function checkFillBlank() {
+  const inp = document.getElementById('fbBlank');
+  if (!inp) return;
+  const val = inp.value.trim().toLowerCase();
+  const ans = fbData[fbIndex].answer.toLowerCase();
+  const fb = document.getElementById('fbFeedback');
+  fb.style.display = 'block';
+  if (val === ans) {
+    inp.classList.add('correct'); inp.classList.remove('wrong');
+    fb.style.background = '#D3F9D8'; fb.style.color = '#2B8A3E';
+    fb.textContent = '✅ Correct!';
+    fbCorrect++; addScore(8);
+    showToast('✅ Correct! +8 pts', 'success');
+  } else if (val) {
+    inp.classList.add('wrong'); inp.classList.remove('correct');
+    fb.style.background = '#FFE3E3'; fb.style.color = '#C92A2A';
+    fb.innerHTML = `❌ The answer is: <strong>${fbData[fbIndex].answer}</strong>`;
+    showToast('❌ Incorrect', 'error');
+  } else return;
+  document.getElementById('fbNextBtn').style.display = 'block';
+  inp.setAttribute('disabled', true);
+}
+
+function nextFillBlank() {
+  fbIndex++;
+  renderFillBlank();
+}
+
+// ════════════════════════════════════════════
+//  GAMES
+// ════════════════════════════════════════════
+
+function launchGame(name) {
+  document.getElementById('gamesMenu').style.display = 'none';
+  ['Matching','FillBlanks','Scramble','Alphabet'].forEach(g => {
+    document.getElementById('game' + g).style.display = 'none';
+  });
+
+  if (name === 'matching') {
+    document.getElementById('gameMatching').style.display = 'block';
+    initMatching();
+  } else if (name === 'fillblanks') {
+    document.getElementById('gameFillBlanks').style.display = 'block';
+    launchFillBlanks();
+  } else if (name === 'scramble') {
+    document.getElementById('gameScramble').style.display = 'block';
+    scrambleScore = 0;
+    document.getElementById('scrambleScore').textContent = '0';
+    newScramble();
+  } else if (name === 'alphabet') {
+    document.getElementById('gameAlphabet').style.display = 'block';
+    initAlphabet();
+  }
+}
+
+function exitGame() {
+  document.getElementById('gamesMenu').style.display = 'block';
+  ['Matching','FillBlanks','Scramble','Alphabet'].forEach(g => {
+    document.getElementById('game' + g).style.display = 'none';
+  });
+}
+
+// MATCHING GAME
+function initMatching() {
+  matchSelected = null; matchSide = null; matchScore = 0;
+  document.getElementById('matchScore').textContent = '';
+  const allWords = VOCAB_DATA[currentClass].flatMap(t => t.words);
+  const picked = shuffle(allWords).slice(0, 5);
+  const words = picked.map(w => w.w);
+  const meanings = shuffle(picked.map(w => w.def));
+
+  document.getElementById('matchWords').innerHTML = words.map(w =>
+    `<div class="match-item" data-word="${w}" data-side="word" onclick="selectMatch(this)">${w}</div>`
+  ).join('');
+
+  document.getElementById('matchMeanings').innerHTML = meanings.map(m =>
+    `<div class="match-item" data-word="${m}" data-side="meaning" onclick="selectMatch(this)">${m}</div>`
+  ).join('');
+
+  // Store pair map
+  window._matchPairs = {};
+  picked.forEach(w => { window._matchPairs[w.w] = w.def; });
+}
+
+function selectMatch(el) {
+  if (el.classList.contains('matched')) return;
+  const side = el.dataset.side;
+
+  if (matchSide === null) {
+    matchSelected = el;
+    matchSide = side;
+    el.classList.add('selected');
+    return;
+  }
+
+  if (matchSide === side) {
+    document.querySelectorAll('.match-item.selected').forEach(e => e.classList.remove('selected'));
+    matchSelected = el;
+    el.classList.add('selected');
+    return;
+  }
+
+  // Check match
+  let wordEl = side === 'word' ? el : matchSelected;
+  let meaningEl = side === 'meaning' ? el : matchSelected;
+  const word = wordEl.dataset.word;
+  const meaning = meaningEl.dataset.word;
+
+  if (window._matchPairs[word] === meaning) {
+    wordEl.classList.remove('selected'); wordEl.classList.add('matched');
+    meaningEl.classList.remove('selected'); meaningEl.classList.add('matched');
+    matchScore++;
+    addScore(12);
+    showToast('✅ Matched! +12 pts', 'success');
+    const total = document.querySelectorAll('#matchWords .match-item').length;
+    if (matchScore === total) {
+      document.getElementById('matchScore').textContent = `🏆 All matched! Great job!`;
+    }
+  } else {
+    wordEl.classList.add('wrong-match'); meaningEl.classList.add('wrong-match');
+    showToast('❌ Not a match!', 'error');
+    setTimeout(() => {
+      wordEl.classList.remove('wrong-match', 'selected');
+      meaningEl.classList.remove('wrong-match', 'selected');
+    }, 500);
+  }
+  matchSelected = null; matchSide = null;
+}
+
+function refreshMatching() { matchScore = 0; initMatching(); }
+
+// SCRAMBLE GAME
+function newScramble() {
+  const allWords = VOCAB_DATA[currentClass].flatMap(t => t.words);
+  const w = allWords[Math.floor(Math.random() * allWords.length)];
+  scrambleWord = w;
+  const letters = shuffle(w.w.split('')).join(' ').toUpperCase();
+  document.getElementById('scrambleLetters').textContent = letters;
+  document.getElementById('scrambleHint').textContent = `Hint: ${w.def}`;
+  document.getElementById('scrambleInput').value = '';
+  document.getElementById('scrambleFeedback').textContent = '';
+  document.getElementById('scrambleInput').classList.remove('correct','wrong');
+}
+
+function checkScramble() {
+  const inp = document.getElementById('scrambleInput').value.trim().toLowerCase();
+  const fb = document.getElementById('scrambleFeedback');
+  if (!inp) return;
+  if (inp === scrambleWord.w.toLowerCase()) {
+    document.getElementById('scrambleInput').classList.add('correct');
+    fb.style.color = 'var(--success)';
+    fb.textContent = '✅ Correct! ' + scrambleWord.e;
+    scrambleScore += 10;
+    document.getElementById('scrambleScore').textContent = scrambleScore;
+    addScore(10);
+    showToast('✅ Correct! +10 pts', 'success');
+    setTimeout(newScramble, 1400);
+  } else {
+    document.getElementById('scrambleInput').classList.add('wrong');
+    fb.style.color = 'var(--danger)';
+    fb.textContent = '❌ Try again!';
+    showToast('❌ Not quite!', 'error');
+    setTimeout(() => {
+      document.getElementById('scrambleInput').classList.remove('wrong');
+      fb.textContent = '';
+    }, 900);
+  }
+}
+
+// ALPHABET HUNT
+function initAlphabet() {
+  const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  document.getElementById('alphabetGrid').innerHTML = alpha.split('').map(l =>
+    `<button class="alpha-btn" onclick="showAlphaWords('${l}')">${l}</button>`
+  ).join('');
+  document.getElementById('alphaResults').innerHTML = '';
+}
+
+function showAlphaWords(letter) {
+  const allWords = VOCAB_DATA[currentClass].flatMap(t => t.words);
+  const matches = allWords.filter(w => w.w.toUpperCase().startsWith(letter));
+  if (!matches.length) {
+    document.getElementById('alphaResults').innerHTML =
+      `<div style="text-align:center;padding:20px;color:var(--muted);">No words starting with <strong>${letter}</strong> in Class ${currentClass}.</div>`;
+    return;
+  }
+  document.getElementById('alphaResults').innerHTML = `
+    <div style="font-weight:800;margin:16px 0 8px;color:var(--primary);font-size:1.1rem;">Words starting with "${letter}"</div>
+    ${matches.map(w => `
+      <div class="word-list-item">
+        <div class="wli-emoji">${w.e}</div>
+        <div>
+          <div class="wli-word">${w.w}</div>
+          <div class="wli-def">${w.def}</div>
+        </div>
+      </div>`).join('')}`;
+}
+
+// ════════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════════
+
+document.getElementById('totalScore').textContent = totalScore;
+document.body.className = 'class-2';
+renderHome();
+</script>
+</body>
+</html>
